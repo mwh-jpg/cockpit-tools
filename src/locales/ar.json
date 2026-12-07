@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "وسيط",
-    "title": "ترحيل APIKEY.FUN",
+    "title": "ترحيل MaoDou API",
     "description": "وسيط Cockpit الشريك الرسمي يوفر وصولًا مستقرًا ومفتوحًا وعالي الكفاءة من حيث التكلفة إلى واجهات API للنماذج الكبيرة. يدعم نماذج رئيسية مثل Claude وChatGPT وGrok وGemini وZhipu GLM وKimi وDeepSeek، وهو مناسب للتكوين الموحد في Codex وGemini CLI وClaude Code وأدوات التطوير الأخرى. عند التسجيل عبر رابط Cockpit الحصري، يمكنك الحصول على خصم دائم يصل إلى 5% على عمليات الشحن.",
     "register": "رابط تسجيل حصري",
     "docs": "الوثائق الرسمية",
     "viewNow": "اعرض الآن",
     "queryTitle": "حصة المفتاح",
-    "queryDesc": "أدخل API Key من APIKEY.FUN لفحص الحصة تلقائيًا.",
+    "queryDesc": "أدخل API Key من MaoDou API لفحص الحصة تلقائيًا.",
     "keyNotSet": "لم يتم إدخال مفتاح",
     "apiKeyLabel": "مفتاح API",
-    "apiKeyPlaceholder": "الصق API Key الذي أنشأته في لوحة APIKEY.FUN",
+    "apiKeyPlaceholder": "الصق API Key الذي أنشأته في لوحة MaoDou API",
     "hideKey": "إخفاء",
     "showKey": "إظهار",
     "endpointLabel": "نقطة الوصول",
@@ -9264,7 +9264,7 @@
     "saving": "جارٍ الكتابة",
     "saveSuccess": "تمت الكتابة إلى Codex Provider: {{name}}",
     "toolsTitle": "كتابة إعدادات العميل",
-    "toolsDesc": "يكتب ملفات إعدادات العميل المحلية مباشرة وفق وثائق APIKEY.FUN وبنية ملفات CC Switch.",
+    "toolsDesc": "يكتب ملفات إعدادات العميل المحلية مباشرة وفق وثائق MaoDou API وبنية ملفات CC Switch.",
     "endpoint": {
       "global": "مسار عالمي",
       "globalDesc": "API Base الرسمي الافتراضي لمعظم بيئات الشبكة.",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "فشل الإضافة إلى Gemini CLI: {{error}}"
     },
     "prefill": {
-      "codexReady": "تم ملء إعدادات APIKEY.FUN. راجعها قبل إضافتها إلى Codex.",
-      "claudeDesktopReady": "تمت تعبئة إعدادات APIKEY.FUN. أكّد الإضافة إلى Claude."
+      "codexReady": "تم ملء إعدادات MaoDou API. راجعها قبل إضافتها إلى Codex.",
+      "claudeDesktopReady": "تمت تعبئة إعدادات MaoDou API. أكّد الإضافة إلى Claude."
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "استخدام مفتاح API",
       "family": "المجموعة",
       "platform": "النظام الحالي",
-      "unsupportedGroup": "لا يتوفر في Cockpit Tools حاليًا قالب إعداد للعميل يدعم واجهة APIKEY.FUN ‏{{family}}. يمكنك الإعداد يدويًا في عميل يدعم هذه الواجهة."
+      "unsupportedGroup": "لا يتوفر في Cockpit Tools حاليًا قالب إعداد للعميل يدعم واجهة MaoDou API ‏{{family}}. يمكنك الإعداد يدويًا في عميل يدعم هذه الواجهة."
     },
     "campaign": {
       "badge": "١١.١١",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "احفظ API Key الخاص بـ Claude CLI كبيانات اعتماد مستقلة. عند التبديل أو تشغيل CLI تُكتب قيم env الخاصة بالمزود في Claude Code settings.json ولا تُكتب حالة تسجيل دخول Claude.",
       "nameLabel": "اسم الحساب",
-      "namePlaceholder": "اختياري، مثل APIKEY.FUN",
+      "namePlaceholder": "اختياري، مثل MaoDou API",
       "keyLabel": "مفتاح API",
       "placeholder": "الصق API Key للمزوّد",
       "hide": "إخفاء API Key",

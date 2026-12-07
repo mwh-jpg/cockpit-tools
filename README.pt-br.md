@@ -2,10 +2,10 @@
 
 [English](README.en.md)  · Portuguese (BR) · [한국어](README.ko.md) · [简体中文](README.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/jlcodes99/cockpit-tools?style=flat&color=gold)](https://github.com/jlcodes99/cockpit-tools)
-[![GitHub downloads](https://img.shields.io/github/downloads/jlcodes99/cockpit-tools/total?style=flat&color=blue)](https://github.com/jlcodes99/cockpit-tools/releases)
-[![GitHub release](https://img.shields.io/github/v/release/jlcodes99/cockpit-tools?style=flat)](https://github.com/jlcodes99/cockpit-tools/releases)
-[![GitHub issues](https://img.shields.io/github/issues/jlcodes99/cockpit-tools)](https://github.com/jlcodes99/cockpit-tools/issues)
+[![GitHub stars](https://img.shields.io/github/stars/mwh-jpg/cockpit-tools?style=flat&color=gold)](https://github.com/mwh-jpg/cockpit-tools)
+[![GitHub downloads](https://img.shields.io/github/downloads/mwh-jpg/cockpit-tools/total?style=flat&color=blue)](https://github.com/mwh-jpg/cockpit-tools/releases)
+[![GitHub release](https://img.shields.io/github/v/release/mwh-jpg/cockpit-tools?style=flat)](https://github.com/mwh-jpg/cockpit-tools/releases)
+[![GitHub issues](https://img.shields.io/github/issues/mwh-jpg/cockpit-tools)](https://github.com/mwh-jpg/cockpit-tools/issues)
 
 Uma **ferramenta universal de gerenciamento de contas para IDEs de IA**, atualmente compatível com **Antigravity IDE**, **Codex**, **GitHub Copilot**, **Windsurf**, **Kiro**, **Cursor**, **CodeBuddy**, **CodeBuddy CN**, **Qoder**, **Trae** e **Zed**, com fluxos de trabalho paralelos em múltiplas instâncias.
 
@@ -289,7 +289,7 @@ Observações:
 
 ### Opção A: Download Manual (Recomendado)
 
-Acesse a [página de lançamentos do GitHub](https://github.com/jlcodes99/cockpit-tools/releases) para baixar o pacote para o seu sistema:
+Acesse a [página de lançamentos do GitHub](https://github.com/mwh-jpg/cockpit-tools/releases) para baixar o pacote para o seu sistema:
 
 *   **macOS**: `.dmg` (Apple Silicon & Intel)
 *   **Windows**: `.msi` (Recommended) or `.exe`
@@ -301,7 +301,7 @@ Acesse a [página de lançamentos do GitHub](https://github.com/jlcodes99/cockpi
 
 
 ```bash
-brew tap jlcodes99/cockpit-tools https://github.com/jlcodes99/cockpit-tools
+brew tap mwh-jpg/cockpit-tools https://github.com/mwh-jpg/cockpit-tools
 brew install --cask cockpit-tools
 ```
 
@@ -326,7 +326,7 @@ brew install --cask --force cockpit-tools
 
 O novo fluxo de publicação para macOS verifica a assinatura Developer ID, a notarização da Apple e os comprovantes anexados ao aplicativo, ao pacote de atualização e à imagem DMG final. Na primeira abertura, ainda pode aparecer a confirmação normal de que o aplicativo foi baixado da Internet.
 
-Se o aviso persistir, baixe uma versão explicitamente identificada como assinada e notarizada nas [versões oficiais](https://github.com/jlcodes99/cockpit-tools/releases), confira o arquivo `SHA256SUMS.txt` e reinstale. Pacotes antigos sem assinatura, compilações locais de desenvolvimento e aplicativos modificados ainda podem ser bloqueados. Não presuma que um aviso de segurança seja um falso positivo; a instalação normal não exige desativar o Gatekeeper nem remover atributos de quarentena. Ao relatar um problema persistente, informe a versão, a arquitetura do processador e a mensagem completa.
+Se o aviso persistir, baixe uma versão explicitamente identificada como assinada e notarizada nas [versões oficiais](https://github.com/mwh-jpg/cockpit-tools/releases), confira o arquivo `SHA256SUMS.txt` e reinstale. Pacotes antigos sem assinatura, compilações locais de desenvolvimento e aplicativos modificados ainda podem ser bloqueados. Não presuma que um aviso de segurança seja um falso positivo; a instalação normal não exige desativar o Gatekeeper nem remover atributos de quarentena. Ao relatar um problema persistente, informe a versão, a arquitetura do processador e a mensagem completa.
 
 ---
 
@@ -360,7 +360,7 @@ npm run tauri build
 
 ## Histórico do Star
 
-[![Gráfico do Histórico do Star](https://api.star-history.com/svg?repos=jlcodes99/cockpit-tools&type=Date)](https://star-history.com/#jlcodes99/cockpit-tools&Date)
+[![Gráfico do Histórico do Star](https://api.star-history.com/svg?repos=mwh-jpg/cockpit-tools&type=Date)](https://star-history.com/#mwh-jpg/cockpit-tools&Date)
 
 ---
 

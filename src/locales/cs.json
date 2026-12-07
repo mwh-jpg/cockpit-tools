@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "Přepojení",
-    "title": "Relay APIKEY.FUN",
+    "title": "Relay MaoDou API",
     "description": "Oficiální partnerský relay Cockpit poskytuje stabilní, otevřený a cenově výhodný API přístup k velkým modelům. Podporuje hlavní modely jako Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi a DeepSeek a hodí se pro jednotnou konfiguraci v Codex, Gemini CLI, Claude Code a dalších vývojářských nástrojích. Registrací přes exkluzivní odkaz Cockpit můžete získat trvalou slevu až 5% na dobíjení.",
     "register": "Exkluzivní odkaz",
     "docs": "Oficiální dokumentace",
     "viewNow": "Zobrazit",
     "queryTitle": "Kvóta klíče",
-    "queryDesc": "Zadejte API Key APIKEY.FUN pro automatickou kontrolu kvóty.",
+    "queryDesc": "Zadejte API Key MaoDou API pro automatickou kontrolu kvóty.",
     "keyNotSet": "Klíč nezadán",
     "apiKeyLabel": "Klíč API",
-    "apiKeyPlaceholder": "Vložte API Key vytvořený v konzoli APIKEY.FUN",
+    "apiKeyPlaceholder": "Vložte API Key vytvořený v konzoli MaoDou API",
     "hideKey": "Skrýt",
     "showKey": "Zobrazit",
     "endpointLabel": "Přístupový bod",
@@ -9264,7 +9264,7 @@
     "saving": "Zápis",
     "saveSuccess": "Zapsáno do Codex Provider: {{name}}",
     "toolsTitle": "Zapsat config klienta",
-    "toolsDesc": "Přímo zapisuje lokální konfigurační soubory podle dokumentace APIKEY.FUN a rozložení CC Switch.",
+    "toolsDesc": "Přímo zapisuje lokální konfigurační soubory podle dokumentace MaoDou API a rozložení CC Switch.",
     "endpoint": {
       "global": "Globální linka",
       "globalDesc": "Oficiální výchozí API Base pro většinu sítí.",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "Přidání do Gemini CLI selhalo: {{error}}"
     },
     "prefill": {
-      "codexReady": "Nastavení APIKEY.FUN je vyplněno. Před přidáním do Codexu je zkontrolujte.",
-      "claudeDesktopReady": "Nastavení APIKEY.FUN je vyplněno. Potvrďte přidání do Claude."
+      "codexReady": "Nastavení MaoDou API je vyplněno. Před přidáním do Codexu je zkontrolujte.",
+      "claudeDesktopReady": "Nastavení MaoDou API je vyplněno. Potvrďte přidání do Claude."
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "Použít klíč API",
       "family": "Skupina",
       "platform": "Aktuální systém",
-      "unsupportedGroup": "Cockpit Tools zatím nemá šablonu nastavení klienta pro rozhraní APIKEY.FUN {{family}}. Klienta, který toto rozhraní podporuje, můžete nastavit ručně."
+      "unsupportedGroup": "Cockpit Tools zatím nemá šablonu nastavení klienta pro rozhraní MaoDou API {{family}}. Klienta, který toto rozhraní podporuje, můžete nastavit ručně."
     },
     "campaign": {
       "badge": "11.11",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "Uloží Claude CLI API Key jako samostatné přihlašovací údaje. Přepnutí nebo spuštění CLI zapíše env hodnoty poskytovatele do Claude Code settings.json a nezapisuje přihlášení Claude.",
       "nameLabel": "Název účtu",
-      "namePlaceholder": "Volitelné, např. APIKEY.FUN",
+      "namePlaceholder": "Volitelné, např. MaoDou API",
       "keyLabel": "Klíč API",
       "placeholder": "Vložte API Key poskytovatele",
       "hide": "Skrýt API Key",

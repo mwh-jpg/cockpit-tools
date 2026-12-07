@@ -314,11 +314,17 @@ jobs:
       - name: 📤 Build and upload Windows updater manifests
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           RELEASE_PUBLISH: ${{ needs.prepare-release.outputs.publish }}
           WINDOWS_UPDATER_TARGETS: ${{ matrix.updater_targets }}
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p target-manifests
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "Skipping Windows updater manifests (TAURI_SIGNING_PRIVATE_KEY not set)."
+            exit 0
+          fi
           node scripts/release/build_target_latest_json.cjs \
             --version "${VERSION}" \
             --repo "${GITHUB_REPOSITORY}" \
@@ -406,6 +412,7 @@ jobs:
           path: dist
 
       - name: 🔐 Prepare Apple signing and notarization
+        shell: bash
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -413,7 +420,12 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs prepare
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs prepare
+          else
+            echo "Skipping Apple signing setup (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 🏗️ Build macOS Apple Silicon app
         shell: bash
@@ -455,10 +467,17 @@ jobs:
             --bundle-dir "target/aarch64-apple-darwin/release/bundle" --mac-arch aarch64
 
       - name: ✅ Notarize final DMG and verify macOS assets
+        shell: bash
         env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs finalize "target/aarch64-apple-darwin/release/bundle"
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs finalize "target/aarch64-apple-darwin/release/bundle"
+          else
+            echo "Skipping Apple notarization (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 📥 Download release metadata
         uses: actions/download-artifact@v4
@@ -493,10 +512,16 @@ jobs:
       - name: 📤 Build and upload macOS Apple Silicon updater manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           RELEASE_PUBLISH: ${{ needs.prepare-release.outputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p target-manifests
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "Skipping macOS Apple Silicon updater manifest (TAURI_SIGNING_PRIVATE_KEY not set)."
+            exit 0
+          fi
           node scripts/release/build_target_latest_json.cjs \
             --version "${VERSION}" \
             --repo "${GITHUB_REPOSITORY}" \
@@ -588,6 +613,7 @@ jobs:
           path: dist
 
       - name: 🔐 Prepare Apple signing and notarization
+        shell: bash
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -595,7 +621,12 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs prepare
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs prepare
+          else
+            echo "Skipping Apple signing setup (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 🏗️ Build macOS Intel app
         shell: bash
@@ -637,10 +668,17 @@ jobs:
             --bundle-dir "target/x86_64-apple-darwin/release/bundle" --mac-arch x64
 
       - name: ✅ Notarize final DMG and verify macOS assets
+        shell: bash
         env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs finalize "target/x86_64-apple-darwin/release/bundle"
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs finalize "target/x86_64-apple-darwin/release/bundle"
+          else
+            echo "Skipping Apple notarization (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 📥 Download release metadata
         uses: actions/download-artifact@v4
@@ -675,10 +713,16 @@ jobs:
       - name: 📤 Build and upload macOS Intel updater manifest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           RELEASE_PUBLISH: ${{ needs.prepare-release.outputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p target-manifests
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "Skipping macOS Intel updater manifest (TAURI_SIGNING_PRIVATE_KEY not set)."
+            exit 0
+          fi
           node scripts/release/build_target_latest_json.cjs \
             --version "${VERSION}" \
             --repo "${GITHUB_REPOSITORY}" \
@@ -784,6 +828,7 @@ jobs:
             --inputs universal-inputs --version "${VERSION}"
 
       - name: 🔐 Prepare Apple signing and notarization
+        shell: bash
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -791,7 +836,12 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs prepare
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs prepare
+          else
+            echo "Skipping Apple signing setup (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 📦 Bundle macOS Universal app
         shell: bash
@@ -815,10 +865,17 @@ jobs:
             --bundle-dir "target/universal-apple-darwin/release/bundle" --mac-arch universal
 
       - name: ✅ Notarize final DMG and verify macOS assets
+        shell: bash
         env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node scripts/release/macos-signing.cjs finalize "target/universal-apple-darwin/release/bundle"
+        run: |
+          if [ -n "${APPLE_CERTIFICATE:-}" ]; then
+            node scripts/release/macos-signing.cjs finalize "target/universal-apple-darwin/release/bundle"
+          else
+            echo "Skipping Apple notarization (APPLE_CERTIFICATE not set)."
+          fi
 
       - name: 📦 Stage macOS Universal assets
         shell: bash
@@ -987,10 +1044,16 @@ jobs:
       - name: 📤 Build and upload Linux updater manifests
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           RELEASE_PUBLISH: ${{ needs.prepare-release.outputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p target-manifests
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            echo "Skipping Linux updater manifests (TAURI_SIGNING_PRIVATE_KEY not set)."
+            exit 0
+          fi
           node scripts/release/build_target_latest_json.cjs \
             --version "${VERSION}" \
             --repo "${GITHUB_REPOSITORY}" \
@@ -1167,41 +1230,55 @@ jobs:
           fi
 
       - name: 🏗️ Build complete legacy latest.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/release/build_merged_latest_json.cjs \
-            --version "${VERSION}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --assets-dir "release-assets" \
-            --notes-file "release-metadata/release-notes.md" \
-            --published-at "$(cat release-metadata/published-at.txt)" \
-            --output "latest.json"
+          if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            node scripts/release/build_merged_latest_json.cjs \
+              --version "${VERSION}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --assets-dir "release-assets" \
+              --notes-file "release-metadata/release-notes.md" \
+              --published-at "$(cat release-metadata/published-at.txt)" \
+              --output "latest.json"
+          else
+            echo "Skipping legacy latest.json (TAURI_SIGNING_PRIVATE_KEY not set)."
+          fi
 
       - name: 🔍 Validate complete legacy latest.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          jq -e '
-            .platforms["darwin-aarch64"] and
-            .platforms["darwin-x86_64"] and
-            .platforms["windows-x86_64"] and
-            .platforms["windows-x86_64-nsis"] and
-            .platforms["windows-aarch64-nsis"] and
-            .platforms["linux-x86_64-appimage"] and
-            .platforms["linux-x86_64-deb"] and
-            .platforms["linux-x86_64-rpm"] and
-            .platforms["linux-aarch64-appimage"] and
-            .platforms["linux-aarch64-deb"] and
-            .platforms["linux-aarch64-rpm"]
-          ' latest.json > /dev/null
-          jq -r '.platforms | keys[]' latest.json
+          if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            jq -e '
+              .platforms["darwin-aarch64"] and
+              .platforms["darwin-x86_64"] and
+              .platforms["windows-x86_64"] and
+              .platforms["windows-x86_64-nsis"] and
+              .platforms["windows-aarch64-nsis"] and
+              .platforms["linux-x86_64-appimage"] and
+              .platforms["linux-x86_64-deb"] and
+              .platforms["linux-x86_64-rpm"] and
+              .platforms["linux-aarch64-appimage"] and
+              .platforms["linux-aarch64-deb"] and
+              .platforms["linux-aarch64-rpm"]
+            ' latest.json > /dev/null
+            jq -r '.platforms | keys[]' latest.json
+          else
+            echo "Skipping legacy latest.json validation (TAURI_SIGNING_PRIVATE_KEY not set)."
+          fi
 
       - name: ⚙️ Generate SHA256SUMS.txt from release assets
         shell: bash
         run: |
           set -euo pipefail
-          cp latest.json release-assets/latest.json
+          if [ -f latest.json ]; then
+            cp latest.json release-assets/latest.json
+          fi
           cd release-assets
           rm -f SHA256SUMS.txt
           find . -type f -print0 \
@@ -1221,7 +1298,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/release/upload_release_assets.cjs "v${VERSION}" latest.json SHA256SUMS.txt
+          if [ -f latest.json ]; then
+            node scripts/release/upload_release_assets.cjs "v${VERSION}" latest.json SHA256SUMS.txt
+          else
+            node scripts/release/upload_release_assets.cjs "v${VERSION}" SHA256SUMS.txt
+          fi
 
   publish-release:
     name: 🚀 Publish Verified Release
@@ -1264,17 +1345,24 @@ jobs:
           fi
 
       - name: 🔍 Verify complete published updater state
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/release/verify_published_updater_manifests.cjs \
-            --version "${VERSION}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --targets "darwin-aarch64-app,darwin-x86_64-app,windows-x86_64-msi,windows-x86_64-nsis,windows-aarch64-nsis,linux-x86_64-appimage,linux-x86_64-deb,linux-x86_64-rpm,linux-aarch64-appimage,linux-aarch64-deb,linux-aarch64-rpm" \
-            --legacy
+          if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+            node scripts/release/verify_published_updater_manifests.cjs \
+              --version "${VERSION}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --targets "darwin-aarch64-app,darwin-x86_64-app,windows-x86_64-msi,windows-x86_64-nsis,windows-aarch64-nsis,linux-x86_64-appimage,linux-x86_64-deb,linux-x86_64-rpm,linux-aarch64-appimage,linux-aarch64-deb,linux-aarch64-rpm" \
+              --legacy
+          else
+            echo "Skipping published updater manifest verification (TAURI_SIGNING_PRIVATE_KEY not set)."
+          fi
 
   update-homebrew-cask:
     name: 🍺 Update Homebrew Cask
+    continue-on-error: true
     if: needs.prepare-release.outputs.publish == 'true'
     needs:
       - prepare-release

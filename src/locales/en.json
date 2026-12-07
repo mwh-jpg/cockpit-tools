@@ -1107,16 +1107,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "Relay",
-    "title": "APIKEY.FUN",
-    "description": "The official Cockpit partner relay provides stable, open and cost-effective API access to large models. It supports leading models such as Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi and DeepSeek, and is suitable for unified configuration in Codex, Gemini CLI, Claude Code and other developer tools. Registering via the exclusive Cockpit link gives you a permanent discount of up to 5% on top-ups.",
+    "title": "MaoDou API",
+    "description": "MaoDou API (ai.southoceanchina.com) provides stable, open and cost-effective API access to large models. It supports leading models such as Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi and DeepSeek, and is suitable for unified configuration in Codex, Gemini CLI, Claude Code and other developer tools.",
     "register": "Exclusive signup",
     "docs": "Official docs",
     "viewNow": "View now",
     "queryTitle": "Key Quota Lookup",
-    "queryDesc": "Enter an APIKEY.FUN API Key to query quota automatically.",
+    "queryDesc": "Enter an MaoDou API API Key to query quota automatically.",
     "keyNotSet": "No key entered",
     "apiKeyLabel": "API Key",
-    "apiKeyPlaceholder": "Paste the API Key created in the APIKEY.FUN console",
+    "apiKeyPlaceholder": "Paste the API Key created in the MaoDou API console",
     "hideKey": "Hide",
     "showKey": "Show",
     "endpointLabel": "Endpoint",
@@ -1127,7 +1127,7 @@
     "saving": "Writing",
     "saveSuccess": "Written to Codex Provider: {{name}}",
     "toolsTitle": "Write Client Config",
-    "toolsDesc": "Write local client config files directly, following the APIKEY.FUN docs and CC Switch file layout.",
+    "toolsDesc": "Write local client config files directly, following the MaoDou API docs and CC Switch file layout.",
     "endpoint": {
       "global": "Global",
       "globalDesc": "Official default API Base for most network environments.",
@@ -1243,8 +1243,8 @@
       "addToGeminiCliFailed": "Failed to add to Gemini CLI: {{error}}"
     },
     "prefill": {
-      "codexReady": "APIKEY.FUN settings are filled in. Review them before adding to Codex.",
-      "claudeDesktopReady": "APIKEY.FUN settings are filled in. Confirm to add them to Claude."
+      "codexReady": "MaoDou API settings are filled in. Review them before adding to Codex.",
+      "claudeDesktopReady": "MaoDou API settings are filled in. Confirm to add them to Claude."
     },
     "table": {
       "name": "Name",
@@ -1260,7 +1260,7 @@
       "title": "Use API key",
       "family": "Group",
       "platform": "Current system",
-      "unsupportedGroup": "Cockpit Tools does not yet have a client configuration template for APIKEY.FUN’s {{family}} endpoint. You can configure it manually in a client that supports this endpoint."
+      "unsupportedGroup": "Cockpit Tools does not yet have a client configuration template for MaoDou API’s {{family}} endpoint. You can configure it manually in a client that supports this endpoint."
     },
     "campaign": {
       "badge": "11.11",
@@ -9906,7 +9906,7 @@
     "apiKey": {
       "desc": "Save a Claude CLI API Key as a separate credential. Switching or launching Claude CLI writes provider env values into Claude Code settings.json and does not write Claude sign-in state.",
       "nameLabel": "Account name",
-      "namePlaceholder": "Optional, for example APIKEY.FUN",
+      "namePlaceholder": "Optional, for example MaoDou API",
       "keyLabel": "API Key",
       "placeholder": "Paste provider API Key",
       "hide": "Hide API Key",

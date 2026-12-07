@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "Intermediario",
-    "title": "Relay APIKEY.FUN",
+    "title": "Relay MaoDou API",
     "description": "Il relay partner ufficiale di Cockpit offre accesso API stabile, aperto e conveniente ai grandi modelli. Supporta modelli principali come Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi e DeepSeek ed è adatto a una configurazione unificata in Codex, Gemini CLI, Claude Code e altri strumenti di sviluppo. Registrandoti tramite il link esclusivo Cockpit, puoi ottenere uno sconto permanente fino al 5% sulle ricariche.",
     "register": "Link esclusivo",
     "docs": "Doc ufficiali",
     "viewNow": "Vedi ora",
     "queryTitle": "Quota chiave",
-    "queryDesc": "Inserisci una API Key APIKEY.FUN per controllare automaticamente la quota.",
+    "queryDesc": "Inserisci una API Key MaoDou API per controllare automaticamente la quota.",
     "keyNotSet": "Nessuna chiave",
     "apiKeyLabel": "Chiave API",
-    "apiKeyPlaceholder": "Incolla la API Key creata nella console APIKEY.FUN",
+    "apiKeyPlaceholder": "Incolla la API Key creata nella console MaoDou API",
     "hideKey": "Nascondi",
     "showKey": "Mostra",
     "endpointLabel": "Punto finale",
@@ -9264,7 +9264,7 @@
     "saving": "Scrittura",
     "saveSuccess": "Scritto in Codex Provider: {{name}}",
     "toolsTitle": "Scrivi config client",
-    "toolsDesc": "Scrive direttamente i file di configurazione locali seguendo la documentazione APIKEY.FUN e il layout di CC Switch.",
+    "toolsDesc": "Scrive direttamente i file di configurazione locali seguendo la documentazione MaoDou API e il layout di CC Switch.",
     "endpoint": {
       "global": "Globale rete",
       "globalDesc": "API Base ufficiale predefinita per la maggior parte delle reti.",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "Aggiunta a Gemini CLI fallita: {{error}}"
     },
     "prefill": {
-      "codexReady": "Le impostazioni APIKEY.FUN sono precompilate. Verificale prima di aggiungerle a Codex.",
-      "claudeDesktopReady": "La configurazione APIKEY.FUN è stata compilata. Conferma per aggiungerla a Claude."
+      "codexReady": "Le impostazioni MaoDou API sono precompilate. Verificale prima di aggiungerle a Codex.",
+      "claudeDesktopReady": "La configurazione MaoDou API è stata compilata. Conferma per aggiungerla a Claude."
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "Usa chiave API",
       "family": "Gruppo",
       "platform": "Sistema attuale",
-      "unsupportedGroup": "Cockpit Tools non dispone ancora di un modello di configurazione per l’interfaccia {{family}} di APIKEY.FUN. Puoi configurarla manualmente in un client compatibile."
+      "unsupportedGroup": "Cockpit Tools non dispone ancora di un modello di configurazione per l’interfaccia {{family}} di MaoDou API. Puoi configurarla manualmente in un client compatibile."
     },
     "campaign": {
       "badge": "11.11",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "Salva una API Key di Claude CLI come credenziale separata. Cambio o avvio CLI scrive i valori env del provider in Claude Code settings.json, senza scrivere lo stato di accesso di Claude.",
       "nameLabel": "Nome account",
-      "namePlaceholder": "Opzionale, es. APIKEY.FUN",
+      "namePlaceholder": "Opzionale, es. MaoDou API",
       "keyLabel": "Chiave API",
       "placeholder": "Incolla la API Key del provider",
       "hide": "Nascondi API Key",

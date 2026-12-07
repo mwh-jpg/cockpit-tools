@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "Trung chuyển",
-    "title": "Relay APIKEY.FUN",
+    "title": "Relay MaoDou API",
     "description": "Relay đối tác chính thức của Cockpit cung cấp quyền truy cập API mô hình lớn ổn định, mở và có hiệu quả chi phí cao. Nền tảng hỗ trợ các mô hình phổ biến như Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi và DeepSeek, phù hợp để cấu hình thống nhất trong Codex, Gemini CLI, Claude Code và các công cụ phát triển khác. Đăng ký qua liên kết độc quyền của Cockpit để nhận ưu đãi nạp tiền vĩnh viễn lên tới 5%.",
     "register": "Liên kết độc quyền",
     "docs": "Tài liệu chính thức",
     "viewNow": "Xem ngay",
     "queryTitle": "Hạn mức khóa",
-    "queryDesc": "Nhập API Key APIKEY.FUN để tự động kiểm tra hạn mức.",
+    "queryDesc": "Nhập API Key MaoDou API để tự động kiểm tra hạn mức.",
     "keyNotSet": "Chưa nhập khóa",
     "apiKeyLabel": "Khóa API",
-    "apiKeyPlaceholder": "Dán API Key được tạo trong console APIKEY.FUN",
+    "apiKeyPlaceholder": "Dán API Key được tạo trong console MaoDou API",
     "hideKey": "Ẩn",
     "showKey": "Hiện",
     "endpointLabel": "Điểm kết nối",
@@ -9264,7 +9264,7 @@
     "saving": "Đang ghi",
     "saveSuccess": "Đã ghi vào Codex Provider: {{name}}",
     "toolsTitle": "Ghi cấu hình client",
-    "toolsDesc": "Ghi trực tiếp các tệp cấu hình cục bộ theo tài liệu APIKEY.FUN và bố cục tệp của CC Switch.",
+    "toolsDesc": "Ghi trực tiếp các tệp cấu hình cục bộ theo tài liệu MaoDou API và bố cục tệp của CC Switch.",
     "endpoint": {
       "global": "Tuyến toàn cầu",
       "globalDesc": "API Base mặc định chính thức, phù hợp hầu hết môi trường mạng.",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "Thêm vào Gemini CLI lỗi: {{error}}"
     },
     "prefill": {
-      "codexReady": "Đã điền cấu hình APIKEY.FUN. Hãy kiểm tra trước khi thêm vào Codex.",
-      "claudeDesktopReady": "Đã điền cấu hình APIKEY.FUN. Hãy xác nhận để thêm vào Claude."
+      "codexReady": "Đã điền cấu hình MaoDou API. Hãy kiểm tra trước khi thêm vào Codex.",
+      "claudeDesktopReady": "Đã điền cấu hình MaoDou API. Hãy xác nhận để thêm vào Claude."
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "Dùng khóa API",
       "family": "Nhóm",
       "platform": "Hệ thống hiện tại",
-      "unsupportedGroup": "Cockpit Tools chưa có mẫu cấu hình ứng dụng khách cho điểm cuối {{family}} của APIKEY.FUN. Bạn có thể cấu hình thủ công trong ứng dụng khách hỗ trợ điểm cuối này."
+      "unsupportedGroup": "Cockpit Tools chưa có mẫu cấu hình ứng dụng khách cho điểm cuối {{family}} của MaoDou API. Bạn có thể cấu hình thủ công trong ứng dụng khách hỗ trợ điểm cuối này."
     },
     "campaign": {
       "badge": "11.11",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "Lưu Claude CLI API Key như một thông tin xác thực riêng. Khi chuyển hoặc chạy CLI, các giá trị env của nhà cung cấp được ghi vào Claude Code settings.json, không ghi trạng thái đăng nhập Claude.",
       "nameLabel": "Tên tài khoản",
-      "namePlaceholder": "Tùy chọn, ví dụ APIKEY.FUN",
+      "namePlaceholder": "Tùy chọn, ví dụ MaoDou API",
       "keyLabel": "Khóa API",
       "placeholder": "Dán API Key của nhà cung cấp",
       "hide": "Ẩn API Key",

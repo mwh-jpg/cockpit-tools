@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "중계 서비스",
-    "title": "APIKEY.FUN 릴레이",
+    "title": "MaoDou API 릴레이",
     "description": "Cockpit 공식 파트너 중계 서비스로, 안정적이고 개방적이며 비용 효율적인 대형 모델 API 접속을 제공합니다. Claude, ChatGPT, Grok, Gemini, Zhipu GLM, Kimi, DeepSeek 등 주요 모델을 지원하며 Codex, Gemini CLI, Claude Code 및 기타 개발 도구에서 통합 구성하기에 적합합니다. Cockpit 전용 링크로 가입하면 충전 금액에 대해 영구적으로 최대 5% 할인을 받을 수 있습니다.",
     "register": "전용 가입 링크",
     "docs": "공식 문서",
     "viewNow": "바로 보기",
     "queryTitle": "키 잔액 조회",
-    "queryDesc": "APIKEY.FUN API Key를 입력하면 잔액을 자동으로 조회합니다.",
+    "queryDesc": "MaoDou API API Key를 입력하면 잔액을 자동으로 조회합니다.",
     "keyNotSet": "키 없음",
     "apiKeyLabel": "API 키",
-    "apiKeyPlaceholder": "APIKEY.FUN 콘솔에서 만든 API Key 붙여넣기",
+    "apiKeyPlaceholder": "MaoDou API 콘솔에서 만든 API Key 붙여넣기",
     "hideKey": "숨기기",
     "showKey": "표시",
     "endpointLabel": "연결 대상",
@@ -9264,7 +9264,7 @@
     "saving": "쓰는 중",
     "saveSuccess": "Codex Provider에 기록됨: {{name}}",
     "toolsTitle": "클라이언트 설정 쓰기",
-    "toolsDesc": "APIKEY.FUN 문서와 CC Switch 파일 구조에 맞춰 로컬 클라이언트 설정 파일에 직접 씁니다.",
+    "toolsDesc": "MaoDou API 문서와 CC Switch 파일 구조에 맞춰 로컬 클라이언트 설정 파일에 직접 씁니다.",
     "endpoint": {
       "global": "글로벌 회선",
       "globalDesc": "대부분의 네트워크 환경에 적합한 공식 기본 API Base입니다.",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "Gemini CLI 추가 실패: {{error}}"
     },
     "prefill": {
-      "codexReady": "APIKEY.FUN 설정을 불러왔습니다. 확인한 뒤 Codex에 추가하세요.",
-      "claudeDesktopReady": "APIKEY.FUN 설정을 채웠습니다. Claude에 추가하려면 확인하세요."
+      "codexReady": "MaoDou API 설정을 불러왔습니다. 확인한 뒤 Codex에 추가하세요.",
+      "claudeDesktopReady": "MaoDou API 설정을 채웠습니다. Claude에 추가하려면 확인하세요."
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "API 키 사용",
       "family": "그룹",
       "platform": "현재 시스템",
-      "unsupportedGroup": "Cockpit Tools에는 아직 APIKEY.FUN의 {{family}} 엔드포인트에 맞는 클라이언트 설정 템플릿이 없습니다. 이 엔드포인트를 지원하는 클라이언트에서 직접 설정할 수 있습니다."
+      "unsupportedGroup": "Cockpit Tools에는 아직 MaoDou API의 {{family}} 엔드포인트에 맞는 클라이언트 설정 템플릿이 없습니다. 이 엔드포인트를 지원하는 클라이언트에서 직접 설정할 수 있습니다."
     },
     "campaign": {
       "badge": "11.11",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "Claude CLI API Key를 독립 자격 증명으로 저장합니다. 전환 또는 CLI 실행 시 공급자 env를 Claude Code settings.json에 기록하며 Claude 로그인 상태에는 기록하지 않습니다.",
       "nameLabel": "계정 이름",
-      "namePlaceholder": "선택, 예: APIKEY.FUN",
+      "namePlaceholder": "선택, 예: MaoDou API",
       "keyLabel": "API 키",
       "placeholder": "공급자 API Key 붙여넣기",
       "hide": "API Key 숨기기",

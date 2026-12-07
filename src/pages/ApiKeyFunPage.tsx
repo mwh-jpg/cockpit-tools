@@ -159,10 +159,22 @@ export function ApiKeyFunPage() {
   const deletingKeyRef = useRef(false);
   const deleteError = useModalErrorState();
 
-  const sponsorIntegration = useMemo(
-    () => sponsorModule?.sponsors.find((item) => item.id === 'apikey-fun')?.integration ?? null,
+  const sponsorItem = useMemo(
+    () =>
+      sponsorModule?.sponsors.find((item) => item.id === 'apikey-fun') ??
+      sponsorModule?.sponsors[0] ??
+      null,
     [sponsorModule],
   );
+  const sponsorIntegration = sponsorItem?.integration ?? null;
+  const sponsorIntegrationType = useMemo(
+    () =>
+      sponsorIntegration?.type === 'sub2api' || sponsorIntegration?.type === 'new_api'
+        ? sponsorIntegration.type
+        : 'new_api',
+    [sponsorIntegration],
+  );
+  const sponsorDisplayName = sponsorItem?.name?.trim() || '毛豆API';
   const providerBaseUrl = useMemo(() => {
     const remoteBaseUrl = sponsorIntegration?.enabled
       ? sponsorIntegration.baseUrl?.trim()
@@ -320,7 +332,7 @@ export function ApiKeyFunPage() {
       void queryModelProviderUsage({
         baseUrl: providerBaseUrl,
         apiKey: key,
-        integrationType: 'sub2api',
+        integrationType: sponsorIntegrationType,
       })
         .then((nextUsage) => {
           if (cancelled) return;
@@ -393,7 +405,7 @@ export function ApiKeyFunPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [apiKey, changeSavedKeys, providerBaseUrl, t]);
+  }, [apiKey, changeSavedKeys, providerBaseUrl, sponsorIntegrationType, t]);
 
   // 保存密钥
   const handleSaveCurrentKey = useCallback(async () => {
@@ -470,7 +482,7 @@ export function ApiKeyFunPage() {
         target,
         apiKey: key,
         apiKeyName: item.name || buildManagedKeyName(key),
-        providerName: 'APIKEY.FUN',
+        providerName: sponsorDisplayName,
         baseUrl: target === 'codex' || target === 'grok' ? providerBaseUrl : claudeBaseUrl,
         sourceTag: APIKEY_FUN_SOURCE_TAG,
         modelCatalog: apiKeyFunModelCatalog,
@@ -484,7 +496,7 @@ export function ApiKeyFunPage() {
         target: targetName,
       }),
     });
-  }, [apiKeyFunModelCatalog, claudeBaseUrl, providerBaseUrl, setManagedKeyAction, t]);
+  }, [apiKeyFunModelCatalog, claudeBaseUrl, providerBaseUrl, setManagedKeyAction, sponsorDisplayName, t]);
 
   const handleOpenKeyConfig = useCallback(async (item: ManagedApiKey, knownModels?: string[]) => {
     const request = ++configRequest.current;
@@ -616,7 +628,7 @@ export function ApiKeyFunPage() {
                   <input
                     value={apiKey}
                     type={showApiKey ? 'text' : 'password'}
-                    placeholder={t('apiKeyFun.apiKeyPlaceholder', '粘贴 APIKEY.FUN 控制台创建的 API Key')}
+                    placeholder={t('apiKeyFun.apiKeyPlaceholder', '粘贴 毛豆API 控制台创建的 API Key')}
                     onChange={(event) => {
                       setApiKey(event.target.value);
                       setUsageError(null);

@@ -9244,16 +9244,16 @@
   },
   "apiKeyFun": {
     "eyebrow": "中継サービス",
-    "title": "APIKEY.FUN リレー",
+    "title": "MaoDou API リレー",
     "description": "Cockpit 公式パートナーの中継サービスで、安定したオープンで高コストパフォーマンスな大規模モデル API 接続を提供します。Claude、ChatGPT、Grok、Gemini、Zhipu GLM、Kimi、DeepSeek などの主要モデルに対応し、Codex、Gemini CLI、Claude Code などの開発ツールで統一して設定できます。Cockpit 専用リンクから登録すると、チャージが永久に最大 5% 割引になります。",
     "register": "専用登録リンク",
     "docs": "公式ドキュメント",
     "viewNow": "今すぐ見る",
     "queryTitle": "キー残高確認",
-    "queryDesc": "APIKEY.FUN の API Key を入力すると残高を自動確認します。",
+    "queryDesc": "MaoDou API の API Key を入力すると残高を自動確認します。",
     "keyNotSet": "キー未入力",
     "apiKeyLabel": "API キー",
-    "apiKeyPlaceholder": "APIKEY.FUN コンソールで作成した API Key を貼り付け",
+    "apiKeyPlaceholder": "MaoDou API コンソールで作成した API Key を貼り付け",
     "hideKey": "非表示",
     "showKey": "表示",
     "endpointLabel": "接続先",
@@ -9264,7 +9264,7 @@
     "saving": "書き込み中",
     "saveSuccess": "Codex Provider に書き込みました: {{name}}",
     "toolsTitle": "クライアント設定を書き込み",
-    "toolsDesc": "APIKEY.FUN ドキュメントと CC Switch の保存形式に沿って、ローカル設定ファイルへ直接書き込みます。",
+    "toolsDesc": "MaoDou API ドキュメントと CC Switch の保存形式に沿って、ローカル設定ファイルへ直接書き込みます。",
     "endpoint": {
       "global": "グローバル回線",
       "globalDesc": "多くのネットワーク環境向けの公式デフォルト API Base。",
@@ -9378,8 +9378,8 @@
       "addToGeminiCliFailed": "Gemini CLI への追加に失敗: {{error}}"
     },
     "prefill": {
-      "codexReady": "APIKEY.FUN の設定を入力しました。内容を確認して Codex に追加してください。",
-      "claudeDesktopReady": "APIKEY.FUN の設定を入力しました。Claude への追加を確認してください。"
+      "codexReady": "MaoDou API の設定を入力しました。内容を確認して Codex に追加してください。",
+      "claudeDesktopReady": "MaoDou API の設定を入力しました。Claude への追加を確認してください。"
     },
     "copyKey": "Copy Key​",
     "clearKey": "Clear input​",
@@ -9397,7 +9397,7 @@
       "title": "API キーを使用",
       "family": "グループ",
       "platform": "現在のシステム",
-      "unsupportedGroup": "Cockpit Tools には、APIKEY.FUN の {{family}} 接続先に対応するクライアント設定テンプレートがまだありません。この接続先に対応するクライアントで手動設定できます。"
+      "unsupportedGroup": "Cockpit Tools には、MaoDou API の {{family}} 接続先に対応するクライアント設定テンプレートがまだありません。この接続先に対応するクライアントで手動設定できます。"
     },
     "campaign": {
       "badge": "11.11",
@@ -9596,7 +9596,7 @@
     "apiKey": {
       "desc": "Claude CLI API Key を独立した認証情報として保存します。切り替えまたは CLI 起動時にプロバイダーの env を Claude Code settings.json へ書き込み、Claude のログイン状態には書き込みません。",
       "nameLabel": "アカウント名",
-      "namePlaceholder": "任意、例 APIKEY.FUN",
+      "namePlaceholder": "任意、例 MaoDou API",
       "keyLabel": "APIキー",
       "placeholder": "プロバイダーの API Key を貼り付け",
       "hide": "API Key を隠す",

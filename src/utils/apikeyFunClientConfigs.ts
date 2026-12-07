@@ -1,5 +1,5 @@
 /**
- * APIKEY.FUN「使用 API 密钥」弹窗的配置模板。
+ * 毛豆API（ai.southoceanchina.com）「使用 API 密钥」弹窗的配置模板。
  *
  * 模板按官网弹窗（2026-09-21 采集，见 docs/apikey-fun-client-configs.md）整理：
  * 分组 → 默认模型 / 上下文 / Base URL，客户端 → 写入哪个文件。
@@ -62,7 +62,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["gemini-3-pro-preview", "gemini-2.5-pro", "gemini-2.5-flash"],
     fallbackModel: "gemini-2.0-flash",
     contextWindow: 1048576,
-    codexBaseUrl: "https://api.apikey.fan/v1",
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     clients: ["gemini_cli"],
   },
   {
@@ -72,7 +72,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["grok-4.7", "grok-4.6", "grok-4.3", "grok-build-0.1"],
     fallbackModel: "grok-4.7",
     contextWindow: 500000,
-    codexBaseUrl: "https://api.apikey.fan/v1",
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     clients: ["codex_app", "codex_cli", "claude_code", "claude_desktop"],
   },
   {
@@ -82,7 +82,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["glm-5.2", "glm-5.1", "glm-4.6"],
     fallbackModel: "glm-5.2",
     contextWindow: 1000000,
-    codexBaseUrl: "https://api.apikey.fan/v1",
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     clients: ["codex_app", "codex_cli", "claude_code"],
   },
   {
@@ -92,7 +92,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["kimi-k3", "kimi-k2.6"],
     fallbackModel: "kimi-k3",
     contextWindow: 1000000,
-    codexBaseUrl: "https://api.apikey.fan/v1",
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     clients: ["codex_app", "codex_cli", "claude_code"],
   },
   {
@@ -102,7 +102,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["deepseek-v4-pro", "deepseek-v4-flash", "deepseek-chat"],
     fallbackModel: "deepseek-v4-pro",
     contextWindow: 1000000,
-    codexBaseUrl: "https://api.apikey.fan/v1",
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     clients: ["codex_app", "codex_cli", "claude_code"],
   },
   {
@@ -112,8 +112,7 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["gpt-5.6-sol", "gpt-5.6-luna"],
     fallbackModel: "gpt-5.6-sol",
     contextWindow: 272000,
-    codexBaseUrl: "https://api.apikey.fan",
-    codexHttpHeaders: { "x-openai-actor-authorization": "apikey.fan" },
+    codexBaseUrl: "https://ai.southoceanchina.com/v1",
     codexFeatureGoals: true,
     clients: ["codex_app", "codex_cli"],
   },
@@ -124,15 +123,15 @@ export const APIKEY_FUN_FAMILIES: readonly ApiKeyFunFamilyPreset[] = [
     preferredModels: ["claude-opus-4-7", "claude-opus-4-6", "claude-sonnet-4-5"],
     fallbackModel: "claude-opus-4-6",
     contextWindow: 200000,
-    codexBaseUrl: "https://api.apikey.fan",
+    codexBaseUrl: "https://ai.southoceanchina.com",
     clients: ["claude_code", "claude_desktop"],
   },
 ] as const;
 
-export const APIKEY_FUN_ANTHROPIC_BASE_URL = "https://api.apikey.fan";
+export const APIKEY_FUN_ANTHROPIC_BASE_URL = "https://ai.southoceanchina.com";
 
 /** Gemini CLI 官方记录的 GOOGLE_GEMINI_BASE_URL（根地址，不带 /v1）。 */
-export const APIKEY_FUN_GOOGLE_GEMINI_BASE_URL = "https://api.apikey.fan";
+export const APIKEY_FUN_GOOGLE_GEMINI_BASE_URL = "https://ai.southoceanchina.com";
 
 /** 客户端展示名（品牌名，不翻译）。 */
 export const APIKEY_FUN_CLIENT_LABELS: Record<ApiKeyFunClientId, string> = {

@@ -7,7 +7,7 @@ const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 
 const workflowPath = path.join(__dirname, "..", "..", ".github", "workflows", "release.yml");
-const workflow = fs.readFileSync(workflowPath, "utf8");
+const workflow = fs.readFileSync(workflowPath, "utf8").replace(/\r\n/g, "\n");
 const repoRoot = path.resolve(__dirname, "../..");
 const bash = process.platform === "win32"
   ? path.join(process.env.ProgramFiles, "Git", "bin", "bash.exe")
@@ -188,7 +188,7 @@ test("finalizes from one download, checksums the freshly generated manifest and 
   const run = () => spawnSync(bash, ["--noprofile", "--norc", "-e", "-o", "pipefail", "-c", [...fakeCommands, ...scripts].join("\n")], {
     cwd: directory,
     encoding: "utf8",
-    env: { ...process.env, NODE_BIN: process.execPath, REPO_ROOT: repoRoot, VERSION: "1.2.3", GITHUB_REPOSITORY: "example/cockpit-tools" },
+    env: { ...process.env, NODE_BIN: process.execPath, REPO_ROOT: repoRoot, VERSION: "1.2.3", GITHUB_REPOSITORY: "example/cockpit-tools", TAURI_SIGNING_PRIVATE_KEY: "test-key" },
   });
   const good = run();
   assert.ifError(good.error);
@@ -232,6 +232,7 @@ function runPublishJob(overrides = {}) {
       ...process.env,
       VERSION: "1.2.3",
       GITHUB_REPOSITORY: "example/cockpit-tools",
+      TAURI_SIGNING_PRIVATE_KEY: "test-key",
       TEST_DRAFT: "true",
       TEST_VIEW_STATUS: "0",
       TEST_EDIT_STATUS: "0",

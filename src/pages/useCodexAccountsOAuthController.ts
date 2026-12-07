@@ -645,7 +645,7 @@ export function useCodexAccountsOAuthController(context: Pick<ReturnType<typeof 
           ? (apiKeyFunPrefillModelCatalogRef.current ?? undefined)
           : undefined;
         const customProviderDisplayName =
-          trimmedName || (isApiKeyFunProvider ? "APIKEY.FUN" : undefined);
+          trimmedName || (isApiKeyFunProvider ? "毛豆API" : undefined);
         return {
           apiProviderMode: "custom",
           apiProviderName: customProviderDisplayName,

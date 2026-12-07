@@ -49,7 +49,7 @@ pub struct ApiKeyFunVault {
 fn decode(cipher: &LocalVaultCipher, content: &str) -> Result<ApiKeyFunVault, String> {
     let snapshot: ApiKeyFunVault = cipher.unseal(KIND, content)?;
     if snapshot.version != VERSION {
-        return Err("APIKEY.FUN 密钥库版本不受支持".into());
+        return Err("中转站 密钥库版本不受支持".into());
     }
     Ok(snapshot)
 }
@@ -68,7 +68,7 @@ fn read_at(root: &Path) -> Result<Option<ApiKeyFunVault>, String> {
                 Ok(None)
             };
         }
-        Err(error) => return Err(format!("读取 APIKEY.FUN 密钥库失败: {error}")),
+        Err(error) => return Err(format!("读取 中转站 密钥库失败: {error}")),
     };
     decode(&LocalVaultCipher::open(root, false)?, &content).map(Some)
 }
@@ -80,9 +80,9 @@ fn lock_file(root: &Path, name: &str) -> Result<fs::File, String> {
         .read(true)
         .write(true)
         .open(root.join(name))
-        .map_err(|error| format!("打开 APIKEY.FUN 密钥库锁失败: {error}"))?;
+        .map_err(|error| format!("打开 中转站 密钥库锁失败: {error}"))?;
     fs2::FileExt::try_lock_exclusive(&lock)
-        .map_err(|_| "APIKEY.FUN 密钥库正在使用，请重试".to_string())?;
+        .map_err(|_| "中转站 密钥库正在使用，请重试".to_string())?;
     Ok(lock)
 }
 
@@ -90,14 +90,14 @@ fn read_checkpoint_content(path: &Path) -> Result<Option<String>, String> {
     let file = match fs::File::open(path) {
         Ok(file) => file,
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
-        Err(error) => return Err(format!("读取 APIKEY.FUN 恢复备份失败: {error}")),
+        Err(error) => return Err(format!("读取 中转站 恢复备份失败: {error}")),
     };
     let mut content = String::new();
     file.take(CHECKPOINT_BYTES + 1)
         .read_to_string(&mut content)
-        .map_err(|error| format!("读取 APIKEY.FUN 恢复备份失败: {error}"))?;
+        .map_err(|error| format!("读取 中转站 恢复备份失败: {error}"))?;
     if content.len() as u64 > CHECKPOINT_BYTES {
-        return Err("APIKEY.FUN 恢复备份超过处理预算".into());
+        return Err("中转站 恢复备份超过处理预算".into());
     }
     Ok(Some(content))
 }
@@ -115,7 +115,7 @@ fn checkpoint_at(root: &Path) -> Result<bool, String> {
             return Ok(true);
         }
         if decode(&cipher, &previous).is_ok_and(|snapshot| snapshot.revision > live.revision) {
-            return Err("已有 APIKEY.FUN 恢复备份比当前密钥库更新".into());
+            return Err("已有 中转站 恢复备份比当前密钥库更新".into());
         }
     }
     atomic_write::write_secret_string_atomic(&path, &content)?;
@@ -137,7 +137,7 @@ fn restore_at(root: &Path) -> Result<ApiKeyFunVault, String> {
     }
     let _checkpoint_lock = lock_file(root, "apikey_fun_vault.recovery.lock")?;
     let content =
-        read_checkpoint_content(&root.join(CHECKPOINT))?.ok_or("APIKEY.FUN 恢复备份缺失")?;
+        read_checkpoint_content(&root.join(CHECKPOINT))?.ok_or("中转站 恢复备份缺失")?;
     let snapshot = decode(&LocalVaultCipher::open(root, false)?, &content)?;
     let mut temp = tempfile::NamedTempFile::new_in(root).map_err(|error| error.to_string())?;
     temp.write_all(content.as_bytes())
@@ -161,9 +161,9 @@ fn write_at(
         (Some(snapshot), Some(expected)) if snapshot.revision == expected => snapshot
             .revision
             .checked_add(1)
-            .ok_or("APIKEY.FUN 密钥库版本溢出")?,
+            .ok_or("中转站 密钥库版本溢出")?,
         (None, None) => 0,
-        _ => return Err("APIKEY.FUN 密钥库已更新，请重试".into()),
+        _ => return Err("中转站 密钥库已更新，请重试".into()),
     };
     let snapshot = ApiKeyFunVault {
         version: VERSION,
@@ -224,10 +224,10 @@ fn export_legacy_at(root: &Path, path: &Path) -> Result<(), String> {
                 .eq_ignore_ascii_case(name)
         })
     {
-        return Err("APIKEY.FUN 导出不能覆盖密钥库、恢复备份或密钥文件".into());
+        return Err("中转站 导出不能覆盖密钥库、恢复备份或密钥文件".into());
     }
-    let snapshot = read_at(root)?.ok_or("APIKEY.FUN 密钥库尚未初始化")?;
+    let snapshot = read_at(root)?.ok_or("中转站 密钥库尚未初始化")?;
     let content = serde_json::to_string_pretty(&snapshot.keys)
-        .map_err(|_| "序列化 APIKEY.FUN 旧版密钥列表失败")?;
+        .map_err(|_| "序列化 中转站 旧版密钥列表失败")?;
     atomic_write::write_secret_string_atomic(path, &content)
 }

@@ -132,7 +132,7 @@ export function isApiKeyFunUsageAccount(account: Pick<CodexAccount, "api_base_ur
   try {
     const url = new URL((account.api_base_url || "").trim());
     return url.protocol === "https:" && !url.port && !url.username && !url.password &&
-      ["api.apikey.fan", "api.apikey.fun"].includes(url.hostname.toLowerCase()) &&
+      ["ai.southoceanchina.com"].includes(url.hostname.toLowerCase()) &&
       ["", "/", "/v1", "/v1/"].includes(url.pathname);
   } catch {
     return false;

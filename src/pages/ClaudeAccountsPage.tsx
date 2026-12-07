@@ -654,9 +654,9 @@ function isClaudeApiKeyFunAccount(account: ClaudeAccount): boolean {
   return (
     providerId === CLAUDE_APIKEY_FUN_PROVIDER_ID ||
     sourceTag === 'apikey_fun' ||
-    providerName === 'apikey.fan' ||
-    providerName === 'apikey.fun' ||
-    Boolean(baseUrl && /(^https?:\/\/)?([^/]+\.)?apikey\.(?:fan|fun)(\/|$)/i.test(baseUrl))
+    providerName === '毛豆api' ||
+    providerName === 'maodou api' ||
+    Boolean(baseUrl && /(^https?:\/\/)?([^/]+\.)?ai\.southoceanchina\.com(\/|$)/i.test(baseUrl))
   );
 }
 
@@ -1348,7 +1348,7 @@ export function ClaudeAccountsPage({ subPlatform = 'desktop' }: ClaudeAccountsPa
         setApiBaseUrlInput(baseUrl);
         setApiProviderTemplateValues({});
         setApiKeyModelCatalogOverride(null);
-        setApiKeyNameInput(request.apiKeyName?.trim() || request.providerName?.trim() || 'APIKEY.FUN');
+        setApiKeyNameInput(request.apiKeyName?.trim() || request.providerName?.trim() || '毛豆API');
         setApiKeyInput(key);
         setApiKeyInputVisible(false);
         setDesktopGatewayAuthScheme('bearer');
@@ -1370,7 +1370,7 @@ export function ClaudeAccountsPage({ subPlatform = 'desktop' }: ClaudeAccountsPa
         setDesktopGatewayModelsError(null);
         setDesktopGatewayModelsMessage(t(
           'apiKeyFun.prefill.claudeDesktopReady',
-          '已带入 APIKEY.FUN 配置，请确认后添加到 Claude。',
+          '已带入 毛豆API 配置，请确认后添加到 Claude。',
         ));
         desktopGatewayModelsFetchSignatureRef.current = normalizedBaseUrl
           ? `${key}\n${normalizedBaseUrl}\nbearer`
@@ -1388,7 +1388,7 @@ export function ClaudeAccountsPage({ subPlatform = 'desktop' }: ClaudeAccountsPa
         setApiBaseUrlInput(request.baseUrl?.trim() || CLAUDE_APIKEY_FUN_BASE_URL);
         setApiProviderTemplateValues({});
         setApiKeyModelCatalogOverride(request.modelCatalog ?? null);
-        setApiKeyNameInput(request.apiKeyName?.trim() || request.providerName?.trim() || 'APIKEY.FUN');
+        setApiKeyNameInput(request.apiKeyName?.trim() || request.providerName?.trim() || '毛豆API');
         setApiKeyInput(key);
         setApiKeyInputVisible(false);
         setAddModalError(null);

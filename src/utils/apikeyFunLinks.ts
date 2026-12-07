@@ -1,9 +1,9 @@
-export const APIKEY_FUN_REGISTER_URL = 'https://apikey.fan/register?aff=cockpit';
-export const APIKEY_FUN_DOCS_URL = 'https://apikey.fan/docs';
-export const APIKEY_FUN_GLOBAL_ENDPOINT = 'https://api.apikey.fan';
-export const APIKEY_FUN_DIRECT_ENDPOINT = 'https://slb.apikey.fan';
+export const APIKEY_FUN_REGISTER_URL = 'https://ai.southoceanchina.com';
+export const APIKEY_FUN_DOCS_URL = 'https://www.yuque.com/maodou-hongv/md';
+export const APIKEY_FUN_GLOBAL_ENDPOINT = 'https://ai.southoceanchina.com';
+export const APIKEY_FUN_DIRECT_ENDPOINT = 'https://ai.southoceanchina.com';
 export const APIKEY_FUN_SOURCE_TAG = 'apikey_fun';
-const APIKEY_FUN_LEGACY_PROVIDER_BASE_URL = 'https://api.apikey.fun/v1';
+const APIKEY_FUN_LEGACY_PROVIDER_BASE_URL = 'https://ai.southoceanchina.com/v1';
 export const APIKEY_FUN_DEFAULT_MODEL_CATALOG = [
   'gpt-6.1-sol',
   'gpt-5.6-sol',
@@ -30,7 +30,7 @@ export function normalizeApiKeyFunOfficialUrl(value?: string | null): string {
     const hostname = parsed.hostname.toLowerCase();
     if (
       parsed.protocol === 'https:' &&
-      (hostname === 'apikey.fan' || hostname === 'apikey.fun') &&
+      hostname === 'ai.southoceanchina.com' &&
       (parsed.pathname === '/' || parsed.pathname === '/register')
     ) {
       return APIKEY_FUN_REGISTER_URL;
@@ -46,7 +46,7 @@ export function isApiKeyFunProviderBaseUrl(value?: string | null): boolean {
   if (!raw) return false;
   try {
     const parsed = new URL(raw);
-    return [APIKEY_FUN_PROVIDER_BASE_URL, APIKEY_FUN_LEGACY_PROVIDER_BASE_URL].some(
+    return [APIKEY_FUN_PROVIDER_BASE_URL, APIKEY_FUN_LEGACY_PROVIDER_BASE_URL, APIKEY_FUN_GLOBAL_ENDPOINT].some(
       (candidate) => {
         const expected = new URL(candidate);
         return (
@@ -66,9 +66,6 @@ export function normalizeApiKeyFunProviderBaseUrl(value?: string | null): string
   if (!raw) return raw;
   try {
     const parsed = new URL(raw);
-    if (parsed.hostname.toLowerCase() === 'api.apikey.fun') {
-      parsed.hostname = 'api.apikey.fan';
-    }
     return `${parsed.protocol}//${parsed.host}${parsed.pathname.replace(/\/+$/, '')}`;
   } catch {
     return raw;

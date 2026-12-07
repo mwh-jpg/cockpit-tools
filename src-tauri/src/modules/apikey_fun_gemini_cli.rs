@@ -1,6 +1,6 @@
-//! APIKEY.FUN 一键 Gemini CLI 落盘。
+//! 毛豆API（ai.southoceanchina.com）一键 Gemini CLI 落盘。
 //!
-//! 按官方文档 https://apikey.fan/docs/gemini 把三个变量写入 `~/.gemini/.env`：
+//! 将三个变量写入 `~/.gemini/.env`：
 //!   GOOGLE_GEMINI_BASE_URL / GEMINI_API_KEY / GEMINI_MODEL
 //! 并把 `~/.gemini/settings.json` 的认证方式切到 `gemini-api-key`
 //! （`security.auth.selectedType`），否则 `GOOGLE_GEMINI_BASE_URL` 只在
@@ -20,8 +20,8 @@ use serde_json::{json, Value};
 
 use super::atomic_write::replace_private_string_if_matches;
 
-/// 官方记录的 Gemini CLI 根地址（不带 /v1）。
-pub const GOOGLE_GEMINI_BASE_URL: &str = "https://api.apikey.fan";
+/// Gemini CLI 根地址（不带 /v1）。
+pub const GOOGLE_GEMINI_BASE_URL: &str = "https://ai.southoceanchina.com";
 
 const GEMINI_API_KEY_AUTH: &str = "gemini-api-key";
 const MAX_ENV_BYTES: u64 = 64 * 1024;

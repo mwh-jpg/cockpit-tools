@@ -1,6 +1,5 @@
 import {
   APIKEY_FUN_DEFAULT_MODEL_CATALOG,
-  APIKEY_FUN_DIRECT_ENDPOINT,
   APIKEY_FUN_GLOBAL_ENDPOINT,
   APIKEY_FUN_REGISTER_URL,
   APIKEY_FUN_SOURCE_TAG,
@@ -657,10 +656,10 @@ const CC_SWITCH_DIRECT_CLAUDE_PROVIDER_PRESETS: readonly ClaudeApiProviderPreset
 export const CLAUDE_API_PROVIDER_PRESETS: readonly ClaudeApiProviderPreset[] = [
   {
     id: CLAUDE_APIKEY_FUN_PROVIDER_ID,
-    name: 'APIKEY.FUN',
-    baseUrls: [CLAUDE_APIKEY_FUN_BASE_URL, APIKEY_FUN_DIRECT_ENDPOINT],
+    name: '毛豆API',
+    baseUrls: [CLAUDE_APIKEY_FUN_BASE_URL],
     apiKeyField: 'ANTHROPIC_AUTH_TOKEN',
-    website: 'https://apikey.fan',
+    website: 'https://ai.southoceanchina.com',
     apiKeyUrl: APIKEY_FUN_REGISTER_URL,
     isPartner: true,
     sourceTag: APIKEY_FUN_SOURCE_TAG,
