@@ -1,0 +1,198 @@
+name: "🔄 Sync Upstream Release"
+
+on:
+  schedule:
+    # Check upstream jlcodes99/cockpit-tools every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      target_tag:
+        description: "Specific upstream tag to sync (leave empty for latest release)"
+        required: false
+        type: string
+        default: ""
+      trigger_release:
+        description: "Push tag to trigger full multi-platform Release build"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync-upstream:
+    name: "🔄 Sync with jlcodes99/cockpit-tools"
+    runs-on: ubuntu-22.04
+    env:
+      UPSTREAM_REPO: "jlcodes99/cockpit-tools"
+      SYNC_TOKEN: ${{ secrets.SYNC_PAT || secrets.GITHUB_TOKEN }}
+      HAS_SYNC_PAT: ${{ secrets.SYNC_PAT != '' }}
+    steps:
+      - name: "📥 Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_PAT || secrets.GITHUB_TOKEN }}
+
+      - name: "🔍 Detect target upstream release tag"
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET_TAG="${{ inputs.target_tag }}"
+          if [ -z "${TARGET_TAG}" ]; then
+            TARGET_TAG="$(curl -fsSL -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" | jq -r '.tag_name')"
+          fi
+          if [ -z "${TARGET_TAG}" ] || [ "${TARGET_TAG}" = "null" ]; then
+            echo "Failed to resolve upstream release tag."
+            exit 1
+          fi
+          echo "Upstream target tag: ${TARGET_TAG}"
+          echo "tag=${TARGET_TAG}" >> "$GITHUB_OUTPUT"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${TARGET_TAG}" > /dev/null 2>&1; then
+            echo "Tag ${TARGET_TAG} already exists on origin. Nothing to do."
+            echo "needs_sync=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New upstream tag detected: ${TARGET_TAG}"
+            echo "needs_sync=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "📥 Fetch upstream release tag"
+        if: steps.detect.outputs.needs_sync == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.detect.outputs.tag }}"
+          git remote remove upstream 2>/dev/null || true
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch --no-tags upstream "refs/tags/${TAG}:refs/tags/upstream-${TAG}"
+
+      - name: "🔀 Merge upstream release and preserve customizations"
+        id: merge
+        if: steps.detect.outputs.needs_sync == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.detect.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          set +e
+          git merge --no-edit --no-commit "refs/tags/upstream-${TAG}"
+          MERGE_EXIT=$?
+          set -e
+
+          # Always keep our customized ad/relay config and WeChat QR code
+          git checkout HEAD -- announcements.json docs/images/wechat_info.jpg
+          git add announcements.json docs/images/wechat_info.jpg
+
+          # If Casks/cockpit-tools.rb conflicted, take upstream version/sha256 then re-apply repo URL
+          if git diff --name-only --diff-filter=U | grep -qx "Casks/cockpit-tools.rb"; then
+            git checkout --theirs -- Casks/cockpit-tools.rb
+            git add Casks/cockpit-tools.rb
+          fi
+
+          CONFLICTS="$(git diff --name-only --diff-filter=U || true)"
+          if [ -n "${CONFLICTS}" ]; then
+            echo "Merge conflicts detected:"
+            echo "${CONFLICTS}"
+            {
+              echo "conflicts<<EOF"
+              echo "${CONFLICTS}"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            echo "has_conflicts=true" >> "$GITHUB_OUTPUT"
+            git merge --abort || true
+            exit 0
+          fi
+
+          echo "has_conflicts=false" >> "$GITHUB_OUTPUT"
+
+      - name: "🚨 Open Issue on merge conflict"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.detect.outputs.tag }}"
+          TITLE="chore(sync): manual merge needed for upstream ${TAG}"
+          EXISTING="$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "${EXISTING}" ]; then
+            BODY="$(printf 'Automatic sync with upstream `%s` tag `%s` encountered merge conflicts in the following files:\n\n```\n%s\n```\n\nWorkflow run: %s/%s/actions/runs/%s\n\nYour existing customizations (`5igd.com`, MaoDou API, WeChat QR code) were preserved and no broken changes were pushed.\n' \
+              "${UPSTREAM_REPO}" "${TAG}" "${{ steps.merge.outputs.conflicts }}" "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" "${GITHUB_RUN_ID}")"
+            gh issue create --title "${TITLE}" --body "${BODY}"
+          fi
+          exit 1
+
+      - name: "⚙️ Node.js setup"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: "🛡️ Re-apply and verify branding"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/sync/ensure-branding.cjs
+
+      - name: "📦 Install frontend dependencies"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'false'
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      - name: "🧪 Verify locales, typecheck, and tests"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check_locales.cjs
+          rm -f locale-check-report.md
+          npx tsc --noEmit
+          npm test
+          npm run test:release
+
+      - name: "🚀 Commit, push main, and tag new release"
+        if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.detect.outputs.tag }}"
+          git add -A
+          git commit -m "chore(sync): merge upstream ${TAG}"
+          git push origin main
+
+          SHOULD_TRIGGER="${{ github.event_name == 'schedule' || inputs.trigger_release == true }}"
+          if [ "${SHOULD_TRIGGER}" = "true" ]; then
+            git tag -f "${TAG}"
+            git push origin "refs/tags/${TAG}"
+            echo "Pushed tag ${TAG} to origin."
+            if [ "${HAS_SYNC_PAT}" != "true" ]; then
+              echo "::warning::SYNC_PAT secret is not set; pushing tag with GITHUB_TOKEN will not automatically trigger release.yml. Configure SYNC_PAT in repo Secrets or manually run 📦 Release on tag ${TAG}."
+            fi
+          fi
+
+      - name: "🧾 Publish sync summary"
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### 🔄 Upstream Sync Summary"
+            echo
+            echo "- **Upstream target**: \`${{ steps.detect.outputs.tag || 'unknown' }}\`"
+            echo "- **Needs sync**: \`${{ steps.detect.outputs.needs_sync || 'unknown' }}\`"
+            echo "- **Merge conflicts**: \`${{ steps.merge.outputs.has_conflicts || 'n/a' }}\`"
+            echo "- **Auto-trigger release via SYNC_PAT**: \`${{ env.HAS_SYNC_PAT }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
