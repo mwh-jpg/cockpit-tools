@@ -23,7 +23,7 @@ runs:
         workspaces: ". -> target"
         cache-workspace-crates: "false"
         cache-bin: "false"
-        save-if: ${{ github.ref == 'refs/heads/main' }}
+        save-if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
 
     - name: Report macOS cache status
       shell: bash

@@ -27,7 +27,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     name: "Warm macOS release dependencies (${{ matrix.target }})"
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:

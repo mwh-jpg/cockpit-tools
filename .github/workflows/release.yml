@@ -381,7 +381,7 @@ jobs:
       - prepare-release
       - prepare-frontend
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     permissions:
       contents: write
     env:
@@ -588,7 +588,7 @@ jobs:
       - prepare-release
       - prepare-frontend
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     permissions:
       contents: write
     env:
@@ -796,7 +796,7 @@ jobs:
       - build-macos-aarch64
       - build-macos-x86_64
     runs-on: macos-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     permissions:
       contents: write
     env:
