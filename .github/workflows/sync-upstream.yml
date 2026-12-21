@@ -3,7 +3,7 @@ name: "🔄 Sync Upstream Release"
 on:
   schedule:
     # Check upstream jlcodes99/cockpit-tools every 6 hours
-    - cron: "0 */6 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       target_tag:
@@ -92,9 +92,21 @@ jobs:
           MERGE_EXIT=$?
           set -e
 
-          # Always keep our customized ad/relay config and WeChat QR code
-          git checkout HEAD -- announcements.json docs/images/wechat_info.jpg
-          git add announcements.json docs/images/wechat_info.jpg
+          # Always keep our customized ad/relay config, WeChat QR code, and unsigned release pipeline
+          git checkout HEAD -- \
+            announcements.json \
+            docs/images/wechat_info.jpg \
+            .github/workflows/release.yml \
+            .github/workflows/warm-macos-release-cache.yml \
+            .github/actions/macos-release-cache/action.yml \
+            scripts/release/release_workflow.test.cjs
+          git add \
+            announcements.json \
+            docs/images/wechat_info.jpg \
+            .github/workflows/release.yml \
+            .github/workflows/warm-macos-release-cache.yml \
+            .github/actions/macos-release-cache/action.yml \
+            scripts/release/release_workflow.test.cjs
 
           # If Casks/cockpit-tools.rb conflicted, take upstream version/sha256 then re-apply repo URL
           if git diff --name-only --diff-filter=U | grep -qx "Casks/cockpit-tools.rb"; then
@@ -121,7 +133,7 @@ jobs:
       - name: "🚨 Open Issue on merge conflict"
         if: steps.detect.outputs.needs_sync == 'true' && steps.merge.outputs.has_conflicts == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_PAT || secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
