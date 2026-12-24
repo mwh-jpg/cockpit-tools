@@ -237,7 +237,7 @@ function ensureFrontendRelay() {
     let out = text;
     out = out.replace(
       /integrationType:\s*'sub2api'/g,
-      "integrationType: sponsorIntegration?.type === 'sub2api' ? 'sub2api' : 'new_api'",
+      "integrationType: 'new_api'",
     );
     out = out.replace(/providerName:\s*['"]APIKEY\.F[AU]N['"]/g, "providerName: '毛豆API'");
     out = out.replace(/APIKEY\.F[AU]N/g, "毛豆API");

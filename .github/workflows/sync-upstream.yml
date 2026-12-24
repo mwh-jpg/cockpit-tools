@@ -103,15 +103,47 @@ jobs:
             .github/workflows/warm-macos-release-cache.yml \
             .github/actions/macos-release-cache/action.yml \
             scripts/release/release_workflow.test.cjs
-          git add \
-            announcements.json \
-            docs/images/wechat_info.jpg \
-            scripts/sync/ensure-branding.cjs \
-            .github/workflows/sync-upstream.yml \
-            .github/workflows/release.yml \
-            .github/workflows/warm-macos-release-cache.yml \
-            .github/actions/macos-release-cache/action.yml \
-            scripts/release/release_workflow.test.cjs
+
+          # Reset files managed programmatically by ensure-branding.cjs to clean upstream
+          # so old/new symbols never mix across refactors
+          for f in \
+            src/pages/ApiKeyFunPage.tsx \
+            src/utils/apikeyFunLinks.ts \
+            src/utils/apikeyFunClientConfigs.ts \
+            src/utils/apiKeyFunCampaign.ts \
+            src/utils/claudeDesktopProviderPresets.ts \
+            src/utils/claudeProviderPresets.ts \
+            src/utils/codexAccountCardSkin.ts \
+            src/utils/codexDeepSeekAccess.ts \
+            src/utils/updaterReleaseNotes.ts \
+            src/components/apiKeyFun/ApiKeyFunPromotionHeader.tsx \
+            src/components/apiKeyFun/ApiKeyFunKeyConfigModal.tsx \
+            src/pages/ClaudeAccountsPage.tsx \
+            src/pages/SettingsPageView.tsx \
+            src/pages/useCodexAccountsAccessController.tsx \
+            src/pages/useCodexAccountsOAuthController.ts \
+            src-tauri/src/modules/apikey_fun_links.rs \
+            src-tauri/src/modules/apikey_fun_gemini_cli.rs \
+            src-tauri/src/modules/apikey_fun_vault.rs \
+            src-tauri/src/commands/system_apikey_fun_vault.rs \
+            src-tauri/src/commands/codex_model_provider_commands.rs \
+            src-tauri/src/modules/announcement.rs \
+            crates/cockpit-core/src/modules/announcement.rs \
+            src-tauri/src/modules/remote_config.rs \
+            src-tauri/src/modules/codex_model_catalog.rs \
+            src-tauri/tauri.conf.json \
+            remote-config.json \
+            Casks/cockpit-tools.rb \
+            README.md \
+            README.en.md \
+            README.ko.md \
+            README.pt-br.md \
+            src/locales; do
+            if git cat-file -e "refs/tags/upstream-${TAG}:${f}" 2>/dev/null; then
+              git checkout "refs/tags/upstream-${TAG}" -- "${f}"
+            fi
+          done
+          git add -A
 
           # Resolve any rare delete/modify conflicts in favor of upstream
           REMAINING="$(git diff --name-only --diff-filter=U || true)"
