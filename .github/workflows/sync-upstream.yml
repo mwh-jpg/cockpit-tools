@@ -2,7 +2,7 @@ name: "🔄 Sync Upstream Release"
 
 on:
   schedule:
-    # Check upstream jlcodes99/cockpit-tools every 6 hours
+    # Check upstream jlcodes99/cockpit-tools every 2 hours at off-peak minute
     - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
@@ -87,15 +87,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Prefer upstream on content conflicts; ensure-branding.cjs re-applies all customizations deterministically
           set +e
-          git merge --no-edit --no-commit "refs/tags/upstream-${TAG}"
+          git merge -X theirs --no-edit --no-commit "refs/tags/upstream-${TAG}"
           MERGE_EXIT=$?
           set -e
 
-          # Always keep our customized ad/relay config, WeChat QR code, and unsigned release pipeline
+          # Always keep our owned config, QR image, sync scripts, and unsigned release pipeline
           git checkout HEAD -- \
             announcements.json \
             docs/images/wechat_info.jpg \
+            scripts/sync/ensure-branding.cjs \
+            .github/workflows/sync-upstream.yml \
             .github/workflows/release.yml \
             .github/workflows/warm-macos-release-cache.yml \
             .github/actions/macos-release-cache/action.yml \
@@ -103,24 +106,21 @@ jobs:
           git add \
             announcements.json \
             docs/images/wechat_info.jpg \
+            scripts/sync/ensure-branding.cjs \
+            .github/workflows/sync-upstream.yml \
             .github/workflows/release.yml \
             .github/workflows/warm-macos-release-cache.yml \
             .github/actions/macos-release-cache/action.yml \
             scripts/release/release_workflow.test.cjs
 
-          # If Casks/cockpit-tools.rb conflicted, take upstream version/sha256 then re-apply repo URL
-          if git diff --name-only --diff-filter=U | grep -qx "Casks/cockpit-tools.rb"; then
-            git checkout --theirs -- Casks/cockpit-tools.rb
-            git add Casks/cockpit-tools.rb
-          fi
-
-          CONFLICTS="$(git diff --name-only --diff-filter=U || true)"
-          if [ -n "${CONFLICTS}" ]; then
-            echo "Merge conflicts detected:"
-            echo "${CONFLICTS}"
+          # Resolve any rare delete/modify conflicts in favor of upstream
+          REMAINING="$(git diff --name-only --diff-filter=U || true)"
+          if [ -n "${REMAINING}" ]; then
+            echo "Remaining conflicts detected:"
+            echo "${REMAINING}"
             {
               echo "conflicts<<EOF"
-              echo "${CONFLICTS}"
+              echo "${REMAINING}"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
             echo "has_conflicts=true" >> "$GITHUB_OUTPUT"
@@ -192,7 +192,7 @@ jobs:
             git push origin "refs/tags/${TAG}"
             echo "Pushed tag ${TAG} to origin."
             if [ "${HAS_SYNC_PAT}" != "true" ]; then
-              echo "::warning::SYNC_PAT secret is not set; pushing tag with GITHUB_TOKEN will not automatically trigger release.yml. Configure SYNC_PAT in repo Secrets or manually run 📦 Release on tag ${TAG}."
+              echo "::warning::SYNC_PAT secret is not set; pushing tag with GITHUB_TOKEN will not automatically trigger release.yml."
             fi
           fi
 
