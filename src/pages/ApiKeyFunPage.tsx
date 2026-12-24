@@ -22,7 +22,7 @@ import {
   type ModelProviderUsageSummary,
 } from '../services/modelProviderUsageService';
 import {
-  APIKEY_FUN_GLOBAL_ENDPOINT,
+  APIKEY_FUN_GLOBAL_ENDPOINT, APIKEY_FUN_DIRECT_ENDPOINT, relayRoute,
   APIKEY_FUN_SOURCE_TAG,
   buildApiKeyFunProviderBaseUrl,
 } from '../utils/apikeyFunLinks';
@@ -35,7 +35,8 @@ import { isApiKeyFunGeminiModel, resolveApiKeyFunGrokModel } from '../utils/apik
 import { ApiKeyFunKeyConfigModal } from '../components/apiKeyFun/ApiKeyFunKeyConfigModal';
 import { ApiKeyFunPromotionHeader } from '../components/apiKeyFun/ApiKeyFunPromotionHeader';
 import { ModalErrorMessage, useModalErrorState } from '../components/ModalErrorMessage';
-import { useSponsorStore } from '../stores/useSponsorStore';
+import { useRemoteConfigStore } from '../stores/useRemoteConfigStore';
+import { RelayRouteSelect } from '../components/apiKeyFun/RelayRouteSelect';
 import {
   exportLegacyApiKeyFunVault,
   initializeApiKeyFunVault,
@@ -119,7 +120,8 @@ function isClaudeModelId(value: string): boolean {
 
 export function ApiKeyFunPage() {
   const { t } = useTranslation();
-  const sponsorModule = useSponsorStore((state) => state.state.sponsorModule);
+  useRemoteConfigStore(state => state.state.relayRoutes?.revision);
+  const [mainland, setMainland] = useState(false);
   const [apiKey, setApiKey] = useState('');
   const [showApiKey, setShowApiKey] = useState(false);
   const [usage, setUsage] = useState<ModelProviderUsageSummary | null>(null);
@@ -159,32 +161,8 @@ export function ApiKeyFunPage() {
   const deletingKeyRef = useRef(false);
   const deleteError = useModalErrorState();
 
-  const sponsorItem = useMemo(
-    () =>
-      sponsorModule?.sponsors.find((item) => item.id === 'apikey-fun') ??
-      sponsorModule?.sponsors[0] ??
-      null,
-    [sponsorModule],
-  );
-  const sponsorIntegration = sponsorItem?.integration ?? null;
-  const sponsorIntegrationType = useMemo(
-    () =>
-      sponsorIntegration?.type === 'sub2api' || sponsorIntegration?.type === 'new_api'
-        ? sponsorIntegration.type
-        : 'new_api',
-    [sponsorIntegration],
-  );
-  const sponsorDisplayName = sponsorItem?.name?.trim() || '毛豆API';
-  const providerBaseUrl = useMemo(() => {
-    const remoteBaseUrl = sponsorIntegration?.enabled
-      ? sponsorIntegration.baseUrl?.trim()
-      : '';
-    return remoteBaseUrl || buildApiKeyFunProviderBaseUrl(APIKEY_FUN_GLOBAL_ENDPOINT);
-  }, [sponsorIntegration]);
-  const claudeBaseUrl = useMemo(
-    () => providerBaseUrl.replace(/\/+$/, '').replace(/\/v1$/i, ''),
-    [providerBaseUrl],
-  );
+  const claudeBaseUrl = mainland ? APIKEY_FUN_DIRECT_ENDPOINT : APIKEY_FUN_GLOBAL_ENDPOINT;
+  const providerBaseUrl = buildApiKeyFunProviderBaseUrl(claudeBaseUrl);
   const maskedApiKey = useMemo(() => maskKey(apiKey), [apiKey]);
   const currentKey = apiKey.trim();
   const currentSavedKey = useMemo(
@@ -322,6 +300,7 @@ export function ApiKeyFunPage() {
     }
 
     let cancelled = false;
+    setUsage(null);
     setUsageError(null);
     setModelsError(null);
     setApiKeyModels([]);
@@ -332,7 +311,7 @@ export function ApiKeyFunPage() {
       void queryModelProviderUsage({
         baseUrl: providerBaseUrl,
         apiKey: key,
-        integrationType: sponsorIntegrationType,
+        integrationType: 'new_api',
       })
         .then((nextUsage) => {
           if (cancelled) return;
@@ -405,7 +384,7 @@ export function ApiKeyFunPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [apiKey, changeSavedKeys, providerBaseUrl, sponsorIntegrationType, t]);
+  }, [apiKey, changeSavedKeys, providerBaseUrl, t]);
 
   // 保存密钥
   const handleSaveCurrentKey = useCallback(async () => {
@@ -482,7 +461,7 @@ export function ApiKeyFunPage() {
         target,
         apiKey: key,
         apiKeyName: item.name || buildManagedKeyName(key),
-        providerName: sponsorDisplayName,
+        providerName: '毛豆API',
         baseUrl: target === 'codex' || target === 'grok' ? providerBaseUrl : claudeBaseUrl,
         sourceTag: APIKEY_FUN_SOURCE_TAG,
         modelCatalog: apiKeyFunModelCatalog,
@@ -496,7 +475,7 @@ export function ApiKeyFunPage() {
         target: targetName,
       }),
     });
-  }, [apiKeyFunModelCatalog, claudeBaseUrl, providerBaseUrl, setManagedKeyAction, sponsorDisplayName, t]);
+  }, [apiKeyFunModelCatalog, claudeBaseUrl, providerBaseUrl, setManagedKeyAction, t]);
 
   const handleOpenKeyConfig = useCallback(async (item: ManagedApiKey, knownModels?: string[]) => {
     const request = ++configRequest.current;
@@ -615,6 +594,7 @@ export function ApiKeyFunPage() {
               <div>
                 <h2>{t('apiKeyFun.queryTitle', '密钥额度查询')}</h2>
               </div>
+              <RelayRouteSelect value={claudeBaseUrl} root onChange={url => setMainland(relayRoute(url) === 'mainland')} />
               <div className="apikey-fun-key-preview">
                 <KeyRound size={14} />
                 <span>{maskedApiKey || t('apiKeyFun.keyNotSet', '未输入秘钥')}</span>
@@ -999,6 +979,7 @@ export function ApiKeyFunPage() {
       </div>
       {configKey && (
         <ApiKeyFunKeyConfigModal
+          endpoint={claudeBaseUrl}
           keyName={configKey.name}
           apiKey={configKey.key}
           models={configModels}

@@ -1,5 +1,6 @@
 import {
   APIKEY_FUN_DEFAULT_MODEL_CATALOG,
+  APIKEY_FUN_DIRECT_ENDPOINT,
   APIKEY_FUN_GLOBAL_ENDPOINT,
   APIKEY_FUN_REGISTER_URL,
   APIKEY_FUN_SOURCE_TAG,
@@ -31,7 +32,7 @@ export interface ClaudeApiProviderPreset {
 
 export const CLAUDE_API_PROVIDER_CUSTOM_ID = 'custom';
 export const CLAUDE_APIKEY_FUN_PROVIDER_ID = 'apikey_fun';
-export const CLAUDE_APIKEY_FUN_BASE_URL = APIKEY_FUN_GLOBAL_ENDPOINT;
+export { APIKEY_FUN_GLOBAL_ENDPOINT as CLAUDE_APIKEY_FUN_BASE_URL };
 
 const CLAUDE_MODEL_ENV_KEYS = [
   'ANTHROPIC_MODEL',
@@ -702,7 +703,7 @@ export const CLAUDE_API_PROVIDER_PRESETS: readonly ClaudeApiProviderPreset[] = [
   {
     id: CLAUDE_APIKEY_FUN_PROVIDER_ID,
     name: '毛豆API',
-    baseUrls: [CLAUDE_APIKEY_FUN_BASE_URL],
+    get baseUrls() { return [APIKEY_FUN_GLOBAL_ENDPOINT, APIKEY_FUN_DIRECT_ENDPOINT]; },
     apiKeyField: 'ANTHROPIC_AUTH_TOKEN',
     website: 'https://ai.southoceanchina.com',
     apiKeyUrl: APIKEY_FUN_REGISTER_URL,

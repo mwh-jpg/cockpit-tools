@@ -574,11 +574,16 @@ fn normalize_tags(tags: Vec<String>) -> Result<Vec<String>, String> {
         }
     }
 
-    if result.len() > 10 {
-        return Err("标签数量不能超过 10 个".to_string());
-    }
-
     Ok(result)
+}
+
+#[test]
+fn account_tags_accept_more_than_ten_unique_values() {
+    let tags: Vec<_> = (0..25).map(|i| format!("tag{i}")).collect();
+    let mut input = tags.clone();
+    input.push(" TAG0 ".into());
+    assert_eq!(normalize_tags(input).unwrap(), tags);
+    assert!(normalize_tags(vec!["x".repeat(21)]).is_err());
 }
 
 /// 更新账号标签
@@ -946,6 +951,7 @@ pub fn upsert_account(
             account.select_login(next_token.is_unified_oauth());
         } else {
             account.alternate_login = None;
+            account.direct_quota = false;
         }
         if next_token.project_id.is_none() {
             next_token.project_id = account.token.project_id.clone();
@@ -1137,7 +1143,8 @@ pub fn update_account_quota(queried: &Account, quota: QuotaData) -> Result<(), S
     if !same_oauth_credentials(&account.token, &queried.token) {
         return Err("Antigravity OAuth credentials changed during quota refresh".to_owned());
     }
-    if quota_check_is_newer(&account, queried.agy_quota_check.as_ref())
+    if account.direct_quota != queried.direct_quota
+        || quota_check_is_newer(&account, queried.agy_quota_check.as_ref())
         || account
             .quota
             .as_ref()
@@ -1151,6 +1158,9 @@ pub fn update_account_quota(queried: &Account, quota: QuotaData) -> Result<(), S
 fn save_account_quota(mut account: Account, mut quota: QuotaData) -> Result<(), String> {
     use modules::platform_quota_history::{self, Platform};
 
+    if quota_policy::retain_unsupported_snapshot(account.quota.as_mut(), &quota) {
+        return save_account(&account);
+    }
     let history = platform_quota_history::antigravity_metrics(&quota);
     let observed_at = quota.last_updated.saturating_mul(1000);
     modules::quota::preserve_failed_quota_summary(&mut quota, account.quota.as_ref());
@@ -1235,6 +1245,7 @@ fn save_quota_after_wakeup(queried: &Account, quota: QuotaData) -> Result<(), St
         || latest.storage_generation != queried.storage_generation
         || !same_oauth_credentials(&latest.token, &queried.token)
         || latest.token.project_id != queried.token.project_id
+        || latest.direct_quota != queried.direct_quota
         || quota_check_is_newer(&latest, queried.agy_quota_check.as_ref())
         || latest.quota.as_ref().is_some_and(|stored| stored.last_updated > quota.last_updated)
     {
@@ -1524,6 +1535,21 @@ fn default_auto_switch_groups() -> Vec<AutoSwitchGroupDefinition> {
                 "MODEL_PLACEHOLDER_M526".into(),
                 "MODEL_PLACEHOLDER_M527".into(),
                 "MODEL_PLACEHOLDER_M528".into(),
+                "gemini-4-helium".into(),
+                "gemini-4-helium-low".into(),
+                "gemini-4-helium-medium".into(),
+                "gemini-4-helium-high".into(),
+                "gemini-4-helium-xhigh".into(),
+                "gemini-helium".into(),
+                "gemini-helium-low".into(),
+                "gemini-helium-medium".into(),
+                "gemini-helium-high".into(),
+                "gemini-helium-xhigh".into(),
+                "gemini-helium-tiered-xhigh".into(),
+                "MODEL_PLACEHOLDER_M556".into(),
+                "MODEL_PLACEHOLDER_M557".into(),
+                "MODEL_PLACEHOLDER_M558".into(),
+                "MODEL_PLACEHOLDER_M559".into(),
                 "gemini-3-flash".to_string(),
                 "gemini-3.1-flash".to_string(),
                 "gemini-3-flash-image".to_string(),
@@ -1650,6 +1676,9 @@ fn normalize_model_for_group_match(value: &str) -> String {
     }
     if normalized.starts_with("gemini-4-hydrogen") {
         return "gemini-4-hydrogen".into();
+    }
+    if normalized.starts_with("gemini-4-helium") || normalized.starts_with("gemini-helium") {
+        return "gemini-4-helium".into();
     }
     if normalized.starts_with("claude-sonnet-5-5") {
         return "claude-sonnet-5-5".into();
@@ -1829,7 +1858,7 @@ fn evaluate_auto_switch_trigger(
         });
     }
 
-    if quota.quota_data_stale {
+    if quota.quota_unsupported == Some(true) || quota.quota_data_stale {
         return None;
     }
 
@@ -2648,7 +2677,7 @@ fn merge_quota_refresh_state_blocking(
             "Antigravity OAuth credentials changed during quota refresh".to_owned(),
         ));
     }
-    if quota_check_is_newer(&latest, finished_check.as_ref()) {
+    if latest.direct_quota != account.direct_quota || quota_check_is_newer(&latest, finished_check.as_ref()) {
         return Err(AppError::Account("ANTIGRAVITY_QUOTA_REFRESH_SUPERSEDED".into()));
     }
     if latest.token.project_id != expected_token.project_id {
@@ -2670,6 +2699,8 @@ fn merge_quota_refresh_state_blocking(
     Ok(())
 }
 
+#[path = "antigravity_direct_quota.rs"]
+mod direct_quota;
 #[path = "account_quota_policy.rs"]
 mod quota_policy;
 
@@ -2682,7 +2713,11 @@ pub async fn fetch_quota_with_fresh_token(
     let launch_proxy = modules::antigravity_proxy::launch_proxy(&account.id)
         .await
         .map_err(crate::error::AppError::Account)?;
-    let result = modules::antigravity_cli_quota::fetch(account, &launch_proxy).await;
+    let result = if account.direct_quota {
+        direct_quota::fetch(account, &launch_proxy).await
+    } else {
+        modules::antigravity_cli_quota::fetch(account, &launch_proxy).await
+    };
     quota_policy::finish(account, started_at, result, merge_quota_refresh_state).await
 }
 
@@ -3326,6 +3361,25 @@ mod new_antigravity_model_tests {
         assert_ne!(
             normalize_model_for_group_match("gemini-3.8-flash-high"),
             normalize_model_for_group_match("gemini-4-hydrogen-xhigh")
+        );
+        for model in ["gemini-helium", "gemini-helium-xhigh", "gemini-4-helium-high", "MODEL_PLACEHOLDER_M556"] {
+            assert!(matches!(model_summary_family(model), Some(SummaryBucketFamily::Gemini)));
+        }
+        assert!(flash.models.contains(&"gemini-4-helium-high".into()));
+        assert!(flash.models.contains(&"gemini-4-helium-low".into()));
+        assert!(flash.models.contains(&"gemini-4-helium-medium".into()));
+        assert!(flash.models.contains(&"gemini-4-helium-xhigh".into()));
+        assert!(flash.models.contains(&"MODEL_PLACEHOLDER_M556".into()));
+        assert!(flash.models.contains(&"MODEL_PLACEHOLDER_M557".into()));
+        assert!(flash.models.contains(&"MODEL_PLACEHOLDER_M558".into()));
+        assert!(flash.models.contains(&"MODEL_PLACEHOLDER_M559".into()));
+        assert_eq!(
+            normalize_model_for_group_match("gemini-helium-tiered-xhigh"),
+            "gemini-4-helium"
+        );
+        assert_eq!(
+            normalize_model_for_group_match("gemini-4-helium-high"),
+            "gemini-4-helium"
         );
     }
 }

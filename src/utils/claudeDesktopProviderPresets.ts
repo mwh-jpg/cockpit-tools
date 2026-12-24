@@ -3,6 +3,7 @@ import type {
   ClaudeDesktopGatewayModelMapping,
 } from '../types/claude';
 import {
+  APIKEY_FUN_DIRECT_ENDPOINT,
   APIKEY_FUN_GLOBAL_ENDPOINT,
   APIKEY_FUN_REGISTER_URL,
   APIKEY_FUN_SOURCE_TAG,
@@ -119,7 +120,7 @@ export const CLAUDE_DESKTOP_GATEWAY_PROVIDER_PRESETS: readonly ClaudeDesktopGate
   {
     id: CLAUDE_DESKTOP_GATEWAY_APIKEY_FUN_PROVIDER_ID,
     name: '毛豆API',
-    baseUrls: [APIKEY_FUN_GLOBAL_ENDPOINT],
+    get baseUrls() { return [APIKEY_FUN_GLOBAL_ENDPOINT, APIKEY_FUN_DIRECT_ENDPOINT]; },
     authScheme: 'bearer',
     connectionMode: 'direct',
     website: 'https://ai.southoceanchina.com',

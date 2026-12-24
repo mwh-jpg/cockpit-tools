@@ -74,7 +74,11 @@ fn codex_model_provider_usage_url(base_url: &str) -> Result<String, String> {
         _ => return Err("PROVIDER_BASE_URL_INVALID".to_string()),
     }
     let next_path = if url.path().is_empty() || url.path() == "/" {
-        "/usage".to_string()
+        if crate::modules::apikey_fun_links::resolve(trimmed).is_some() {
+            "/v1/usage".to_string()
+        } else {
+            "/usage".to_string()
+        }
     } else {
         format!("{}/usage", url.path().trim_end_matches('/'))
     };

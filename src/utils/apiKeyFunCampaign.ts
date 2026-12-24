@@ -11,8 +11,8 @@ export const APIKEY_FUN_CAMPAIGN = {
 const startsAt = Date.parse(APIKEY_FUN_CAMPAIGN.startsAt);
 const expiresAt = Date.parse(APIKEY_FUN_CAMPAIGN.expiresAt);
 
-export function isApiKeyFunCampaignActive(_now = Date.now()): boolean {
-  return false;
+export function isApiKeyFunCampaignActive(now = Date.now()): boolean {
+  return now >= startsAt && now < expiresAt;
 }
 
 export function getApiKeyFunCampaignRefreshDelay(now = Date.now()): number {
