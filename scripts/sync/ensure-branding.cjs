@@ -47,6 +47,7 @@ function replaceRepoLinks() {
     "src-tauri/tauri.conf.json",
     "src/utils/updaterReleaseNotes.ts",
     "src/pages/SettingsPageView.tsx",
+    "tests/linuxUpdateProgress.test.ts",
   ];
   for (const rel of files) {
     editFile(rel, (text) => text.split(UPSTREAM_REPO).join(TARGET_REPO));
@@ -363,6 +364,39 @@ function verifyAll() {
   }
 }
 
+
+function ensureRelayTests() {
+  const testPath = path.join(REPO_ROOT, "src/utils/apikeyFunLinks.test.ts");
+  if (!fs.existsSync(testPath)) return;
+  const content = `import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  APIKEY_FUN_DOCS_URL,
+  APIKEY_FUN_GLOBAL_ENDPOINT,
+  APIKEY_FUN_PROVIDER_BASE_URL,
+  APIKEY_FUN_REGISTER_URL,
+  isApiKeyFunProviderBaseUrl,
+  normalizeApiKeyFunOfficialUrl,
+  normalizeApiKeyFunProviderBaseUrl,
+} from './apikeyFunLinks';
+
+test('relay links point to MaoDou API', () => {
+  assert.equal(APIKEY_FUN_REGISTER_URL, 'https://ai.southoceanchina.com');
+  assert.equal(APIKEY_FUN_DOCS_URL, 'https://www.yuque.com/maodou-hongv/md');
+  assert.equal(APIKEY_FUN_GLOBAL_ENDPOINT, 'https://ai.southoceanchina.com');
+  assert.equal(APIKEY_FUN_PROVIDER_BASE_URL, 'https://ai.southoceanchina.com/v1');
+  assert.equal(normalizeApiKeyFunOfficialUrl('https://ai.southoceanchina.com/'), 'https://ai.southoceanchina.com');
+  assert.equal(isApiKeyFunProviderBaseUrl('https://ai.southoceanchina.com/v1'), true);
+  assert.equal(normalizeApiKeyFunProviderBaseUrl('https://ai.southoceanchina.com/v1/'), 'https://ai.southoceanchina.com/v1');
+});
+`;
+  const before = fs.readFileSync(testPath, "utf8");
+  if (before !== content) {
+    fs.writeFileSync(testPath, content, "utf8");
+    console.log("[ensure-branding] updated src/utils/apikeyFunLinks.test.ts");
+  }
+}
+
 function main() {
   replaceRepoLinks();
   ensureReadmes();
@@ -371,6 +405,7 @@ function main() {
   ensureRustRelay();
   ensureFrontendRelay();
   ensureLocalesBranding();
+  ensureRelayTests();
   verifyAll();
   console.log("[ensure-branding] All branding and configuration checks passed.");
 }

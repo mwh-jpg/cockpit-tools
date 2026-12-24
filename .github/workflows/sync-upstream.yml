@@ -109,6 +109,8 @@ jobs:
           for f in \
             src/pages/ApiKeyFunPage.tsx \
             src/utils/apikeyFunLinks.ts \
+            src/utils/apikeyFunLinks.test.ts \
+            tests/linuxUpdateProgress.test.ts \
             src/utils/apikeyFunClientConfigs.ts \
             src/utils/apiKeyFunCampaign.ts \
             src/utils/claudeDesktopProviderPresets.ts \
