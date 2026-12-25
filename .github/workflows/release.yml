@@ -1194,7 +1194,7 @@ jobs:
 
   finalize-legacy-latest:
     name: 🏁 Finalize Updater Manifest and Checksums
-    if: needs.prepare-release.outputs.publish == 'true'
+    if: ${{ always() && needs.prepare-release.result == 'success' && needs.prepare-release.outputs.publish == 'true' && needs.build-windows.result == 'success' && needs.build-linux.result == 'success' }}
     # Wait for every platform build so latest.json is complete.
     needs:
       - prepare-release
