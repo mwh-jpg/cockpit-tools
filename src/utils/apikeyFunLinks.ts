@@ -1,5 +1,4 @@
 export const APIKEY_FUN_REGISTER_URL = 'https://ai.southoceanchina.com';
-export const APIKEY_FUN_DOCS_URL = 'https://www.yuque.com/maodou-hongv/md';
 export let APIKEY_FUN_GLOBAL_ENDPOINT = 'https://ai.southoceanchina.com';
 export let APIKEY_FUN_DIRECT_ENDPOINT = 'https://ai.southoceanchina.com';
 export const APIKEY_FUN_SOURCE_TAG = 'apikey_fun';
