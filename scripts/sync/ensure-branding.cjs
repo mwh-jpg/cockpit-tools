@@ -251,6 +251,12 @@ function ensureFrontendRelay() {
   editFile("src/components/apiKeyFun/ApiKeyFunKeyConfigModal.tsx", (text) =>
     text.replace(/APIKEY\.F[AU]N/g, "毛豆API"),
   );
+  editFile("src/components/apiKeyFun/useApiKeyFunReadings.ts", (text) =>
+    text
+      .replace(/integrationType:\s*'sub2api'/g, "integrationType: 'new_api'")
+      .replace(/providerName:\s*['"]APIKEY\.F[AU]N['"]/g, "providerName: '毛豆API'")
+      .replace(/APIKEY\.F[AU]N/g, "毛豆API"),
+  );
 
   for (const rel of [
     "src/utils/claudeDesktopProviderPresets.ts",
@@ -368,26 +374,37 @@ function verifyAll() {
 function ensureRelayTests() {
   const testPath = path.join(REPO_ROOT, "src/utils/apikeyFunLinks.test.ts");
   if (!fs.existsSync(testPath)) return;
+  const linksPath = path.join(REPO_ROOT, "src/utils/apikeyFunLinks.ts");
+  const hasDocsUrl =
+    fs.existsSync(linksPath) &&
+    /export\s+(?:const|let)\s+APIKEY_FUN_DOCS_URL\b/.test(fs.readFileSync(linksPath, "utf8"));
+  const imports = [
+    ...(hasDocsUrl ? ["  APIKEY_FUN_DOCS_URL,"] : []),
+    "  APIKEY_FUN_DIRECT_ENDPOINT,",
+    "  APIKEY_FUN_GLOBAL_ENDPOINT,",
+    "  APIKEY_FUN_PROVIDER_BASE_URL,",
+    "  APIKEY_FUN_REGISTER_URL,",
+    "  isApiKeyFunProviderBaseUrl,",
+    "  normalizeApiKeyFunOfficialUrl,",
+    "  normalizeApiKeyFunProviderBaseUrl,",
+  ].join("\n");
+  const docsAssert = hasDocsUrl
+    ? `\n  assert.equal(APIKEY_FUN_DOCS_URL, '${RELAY_DOCS}');`
+    : "";
   const content = `import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  APIKEY_FUN_DOCS_URL,
-  APIKEY_FUN_GLOBAL_ENDPOINT,
-  APIKEY_FUN_PROVIDER_BASE_URL,
-  APIKEY_FUN_REGISTER_URL,
-  isApiKeyFunProviderBaseUrl,
-  normalizeApiKeyFunOfficialUrl,
-  normalizeApiKeyFunProviderBaseUrl,
+${imports}
 } from './apikeyFunLinks';
 
 test('relay links point to MaoDou API', () => {
-  assert.equal(APIKEY_FUN_REGISTER_URL, 'https://ai.southoceanchina.com');
-  assert.equal(APIKEY_FUN_DOCS_URL, 'https://www.yuque.com/maodou-hongv/md');
-  assert.equal(APIKEY_FUN_GLOBAL_ENDPOINT, 'https://ai.southoceanchina.com');
-  assert.equal(APIKEY_FUN_PROVIDER_BASE_URL, 'https://ai.southoceanchina.com/v1');
-  assert.equal(normalizeApiKeyFunOfficialUrl('https://ai.southoceanchina.com/'), 'https://ai.southoceanchina.com');
-  assert.equal(isApiKeyFunProviderBaseUrl('https://ai.southoceanchina.com/v1'), true);
-  assert.equal(normalizeApiKeyFunProviderBaseUrl('https://ai.southoceanchina.com/v1/'), 'https://ai.southoceanchina.com/v1');
+  assert.equal(APIKEY_FUN_REGISTER_URL, '${RELAY_ORIGIN}');${docsAssert}
+  assert.equal(APIKEY_FUN_GLOBAL_ENDPOINT, '${RELAY_ORIGIN}');
+  assert.equal(APIKEY_FUN_DIRECT_ENDPOINT, '${RELAY_ORIGIN}');
+  assert.equal(APIKEY_FUN_PROVIDER_BASE_URL, '${RELAY_V1}');
+  assert.equal(normalizeApiKeyFunOfficialUrl('${RELAY_ORIGIN}/'), '${RELAY_ORIGIN}');
+  assert.equal(isApiKeyFunProviderBaseUrl('${RELAY_V1}'), true);
+  assert.equal(normalizeApiKeyFunProviderBaseUrl('${RELAY_V1}/'), '${RELAY_V1}');
 });
 `;
   const before = fs.readFileSync(testPath, "utf8");
