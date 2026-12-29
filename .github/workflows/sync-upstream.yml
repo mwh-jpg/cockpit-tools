@@ -120,6 +120,7 @@ jobs:
             src/utils/updaterReleaseNotes.ts \
             src/components/apiKeyFun/ApiKeyFunPromotionHeader.tsx \
             src/components/apiKeyFun/ApiKeyFunKeyConfigModal.tsx \
+            src/components/apiKeyFun/useApiKeyFunReadings.ts \
             src/pages/ClaudeAccountsPage.tsx \
             src/pages/SettingsPageView.tsx \
             src/pages/useCodexAccountsAccessController.tsx \
