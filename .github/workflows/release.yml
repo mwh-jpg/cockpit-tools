@@ -1324,7 +1324,7 @@ jobs:
 
   publish-release:
     name: 🚀 Publish Verified Release
-    if: needs.prepare-release.outputs.publish == 'true'
+    if: ${{ always() && needs.prepare-release.result == 'success' && needs.prepare-release.outputs.publish == 'true' && needs.finalize-legacy-latest.result == 'success' }}
     needs:
       - prepare-release
       - finalize-legacy-latest
